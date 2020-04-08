@@ -32,3 +32,9 @@
 * Integration with the simulator formerly known as VREP
 * Simplified version of PyRep or integration with PyRep
 * Real robot interface 
+
+
+Extra stuff:
+* unit testing (all?)
+* documentation generation (all?)
+* distribution via PyPi
