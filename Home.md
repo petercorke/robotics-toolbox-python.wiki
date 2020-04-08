@@ -38,4 +38,4 @@ Extra stuff:
 * unit testing (all?)
 * documentation generation (all?)
 * distribution via PyPi
-* continuous integration (all?)
+* continuous integration and linting (all?)
