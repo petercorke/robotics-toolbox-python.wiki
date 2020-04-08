@@ -22,6 +22,7 @@
 # ALEX:
 
 * EXTENSION - Julia port
+* EXTENSION - CoppeliaSim Integration
 
 
 # Further Extension
