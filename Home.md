@@ -9,9 +9,9 @@
 
 # MICAH:
 * ARM ROBOTICS - Graphics
-* ARM ROBOTICS - Jypter Notebooks
+* ARM ROBOTICS - Jupyter Notebooks
 * MOBILE ROBOT - Graphics
-* MOBILE ROBOT - Jypter Notebooks
+* MOBILE ROBOT - Jupyter Notebooks
 
 # KRISTIAN: 
 * MOBILE ROBOT - Motion models
