@@ -1,11 +1,20 @@
 
 # SAM:
 * ARM ROBOTICS - Kinematics
+ * forward, inverse kinematics
+ * differential kinematics: Jacobians
 * ARM ROBOTICS - Dynamics
 * ARM ROBOTICS - URDF import
-* ARM ROBOTICS - ETS
 * ARM ROBOTICS - Symbolics
 * ARM ROBOTICS - python notebooks for examples
+* ARM ROBOTICS - trajectories
+
+# JESSE:
+* ARM ROBOTICS - ETS
+ * ETS FK, IK
+ * ETS tree?? [e1 e2 [[e3 e4], [e5 e6]]
+ * ETS differential kinematics, 1st and 2nd order
+ * ETS/DH conversion tools
 
 # MICAH:
 * ARM ROBOTICS - Graphics
