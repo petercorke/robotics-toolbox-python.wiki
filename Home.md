@@ -10,11 +10,16 @@
 * ARM ROBOTICS - trajectories
 
 # JESSE:
-* ARM ROBOTICS - ETS
- * ETS FK, IK
- * ETS tree?? `[e1 e2 [[e3 e4], [e5 e6]]`
- * ETS differential kinematics, 1st and 2nd order
- * ETS/DH conversion tools
+* ETS IK
+* ETS tree `[e1 e2 [[e3 e4], [e5 e6]]`
+* ETS differential kinematics, 1st and 2nd order
+
+Complete:
+* Panda Model ETS
+* ETS Class
+* DH -> ETS conversion
+* ETS FK
+
 
 # MICAH:
 * ARM ROBOTICS - Graphics
