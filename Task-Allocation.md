@@ -1,5 +1,5 @@
 # Current version
-# SAM:
+## SAM:
 * ARM ROBOTICS - Kinematics, DH/MDH convention
   * forward, inverse kinematics
   * differential kinematics: Jacobians
@@ -9,7 +9,7 @@
 * ARM ROBOTICS - python notebooks for examples
 * ARM ROBOTICS - trajectories
 
-# JESSE:
+## JESSE:
 * ETS IK
 * ETS tree `[e1 e2 [[e3 e4], [e5 e6]]`
 
@@ -21,13 +21,13 @@ Complete:
 * ETS differential kinematics, 1st and 2nd order
 
 
-# MICAH:
+## MICAH:
 * ARM ROBOTICS - Graphics
 * ARM ROBOTICS - Jupyter Notebooks
 * MOBILE ROBOT - Graphics
 * MOBILE ROBOT - Jupyter Notebooks
 
-# KRISTIAN: 
+## KRISTIAN: 
 * MOBILE ROBOT - Motion models
 * MOBILE ROBOT - Planners
 * MOBILE ROBOT - Localization SLAM
@@ -36,13 +36,13 @@ Complete:
 * MOBILE ROBOT - python notebooks for examples
 * EXTENTION - Block diagram language, like Simulink, maybe PyFlow or something similar
 
-# ALEX:
+## ALEX:
 
 * EXTENSION - Julia port
 * EXTENSION - CoppeliaSim Integration
 
 
-# Further Extension
+## Further Extension
 * Integration with the simulator formerly known as VREP
 * Simplified version of PyRep or integration with PyRep
 * Real robot interface 
@@ -58,7 +58,7 @@ Extra stuff:
 
 This page contains the work distribution as discussed (Zoom meeting 8/04/2020). 
 
-# SAM:
+## SAM:
 * ARM ROBOTICS - Kinematics
 * ARM ROBOTICS - Dynamics
 * ARM ROBOTICS - URDF import
@@ -66,13 +66,13 @@ This page contains the work distribution as discussed (Zoom meeting 8/04/2020).
 * ARM ROBOTICS - Symbolics
 * ARM ROBOTICS - python notebooks for examples
 
-# MICAH:
+## MICAH:
 * ARM ROBOTICS - Graphics
 * ARM ROBOTICS - Jupyter Notebooks
 * MOBILE ROBOT - Graphics
 * MOBILE ROBOT - Jupyter Notebooks
 
-# KRISTIAN: 
+## KRISTIAN: 
 * MOBILE ROBOT - Motion models
 * MOBILE ROBOT - Planners
 * MOBILE ROBOT - Localization SLAM
@@ -81,13 +81,13 @@ This page contains the work distribution as discussed (Zoom meeting 8/04/2020).
 * MOBILE ROBOT - python notebooks for examples
 * EXTENTION - Block diagram language, like Simulink, maybe PyFlow or something similar
 
-# ALEX:
+## ALEX:
 
 * EXTENSION - Julia port
 * EXTENSION - CoppeliaSim Integration
 
 
-# Further Extension
+## Further Extension
 * Integration with the simulator formerly known as VREP
 * Simplified version of PyRep or integration with PyRep
 * Real robot interface 
