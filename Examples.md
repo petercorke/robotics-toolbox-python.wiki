@@ -1,7 +1,8 @@
 # MATLAB
 
-demo
-livescripts
+demo scripts, GUI add-on
+
+livescript versions of demos, live script book examples
 
 # Python
 
