@@ -2,7 +2,7 @@
 
 - [Task allocation](Task-Allocation)
 
-## Design note
+## Design notes
 
 - [Coding standard](Coding-Standard)
 - [Argument handling](Argument-handling)
