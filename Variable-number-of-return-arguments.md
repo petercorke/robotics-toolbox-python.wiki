@@ -66,5 +66,9 @@ q = jtraj(q0, q1).q
 ```
 which is much less cryptic.
 
+The return code of the function can also be quite concise
+```
+return namedtuple('jtraj', 'q qd qdd')(q, qd, qdd)
+```
 
 There is maybe some wasted time to compute things that are not needed.  If some outputs were particularly expensive we could use keyword boolean arguments to control their computation and addition to the returned tuple.
