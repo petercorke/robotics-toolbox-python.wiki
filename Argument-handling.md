@@ -81,6 +81,30 @@ We should decide this relatively early.  Do we:
 - keep compatibility for all functions
 - in the spirit of [2to3](https://docs.python.org/2/library/2to3.html) do we make the mother of all `awk` scripts to do this for users
 
+# An approach to compatibility
+
+Consider a class `MyClass` which mimics some class in MATLAB but has Pythonic keyword arguments.  We could create a MATLAB compatible version of this from a `matlab` package which defines the same class but with MATLAB style arguments
+
+`matlab/MyClass.py`:
+
+```
+import MyClass as mc
+
+class MyClass
+
+    def __init__(self, *varargs):
+        # parse the arguments in varargs to a dict kwargs
+        
+        self.pythonic = mc.MyClass(**wkargs)
+
+    def method1(self, *varargs):
+        # parse the arguments in varargs to a dict kwargs
+        
+        return self.pythonic.method1(**wkargs)
+```
+
+We could probably also do something funky with decorators...
+
 # Partial documentation for `tb_optparse`
 
 ```
