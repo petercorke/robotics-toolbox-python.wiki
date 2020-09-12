@@ -20,3 +20,6 @@ from the MATLAB version of the Toolbox, and you can use this class name in Pytho
   * is very general and allows the representation of regular serial-link manipulators as well as branched structures such as a humanoid robot.
   * a URDF model maps nicely to this representation and we support URDF import with a builtin xacro preprocessor
   * if you have STL or Collada (.dae file) meshes available then you can create a rendered 3D view of the robot
+
+## Backends
+The Toolbox provides a general way to connect to a variety of simulated or physical robots which we collectively call backends.  A robot model in the Toolbox can _connect_ to one or more backends, and we can also connect multiple robot models to the one backend.
