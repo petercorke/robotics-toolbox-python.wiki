@@ -2,6 +2,7 @@
 - [Background](Background)
 - [Key concepts](Key-concepts)
 - [Working with Jupyter](Working-with-Jupyter)
+- [What about Simulink?](What-about-Simulink)
 
 ## Robot arms
 - [Models](Models)
