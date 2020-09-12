@@ -1,9 +1,17 @@
-## Group organization
+## General
+- [Background](Background)
+- [Key concepts](Key concepts)
+- [Working with Jupyter](Working with Jupyter)
 
+## Robot arms
+- [Models](Models)
+- [Backends](Backends)
+- [Kinematics](Kinematics)
+- [Dynamics](Dynamics)
+
+
+## OLD
 - [Task allocation](Task-Allocation)
-
-## Design notes
-
 - [Coding standard](Coding-Standard)
 - [Argument handling](Argument-handling)
 - [Variable number of return arguments](Variable-number-of-return-arguments)
