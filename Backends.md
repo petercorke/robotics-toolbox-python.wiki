@@ -15,7 +15,10 @@ This backend displays the robot as a _noodle_ using matplotlib graphics.  matplo
 
 ![Puma robot animation](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/puma_sitting.gif)
 
-Options exist to attach a velocity or force ellipsoid, display link frames and joint axes.
+Options exist to:
+ * attach a velocity or force ellipsoid, 
+ * display link frames and joint axes,
+ * save the animation to a file as an animated GIF
 
 ## VPython
 
@@ -25,7 +28,7 @@ TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
 
 ## Swift
 
-This backend displays the robot in an [Electron](https://www.electronjs.org) window using [three.js](https://threejs.org).
+This backend displays the robot in a desktop [Electron](https://www.electronjs.org) window using [three.js](https://threejs.org).
 
 TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
 
