@@ -1,7 +1,7 @@
 ## General
 - [Background](Background)
-- [Key concepts](Key concepts)
-- [Working with Jupyter](Working with Jupyter)
+- [Key concepts](Key-concepts)
+- [Working with Jupyter](Working-with-Jupyter)
 
 ## Robot arms
 - [Models](Models)
