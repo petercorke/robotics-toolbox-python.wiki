@@ -3,6 +3,7 @@
 - [Key concepts](Key-concepts)
 - [Working with Jupyter](Working-with-Jupyter)
 - [What about Simulink?](What-about-Simulink)
+- [Coding conventions](Coding-conventions)
 
 ## Robot arms
 - [Models](Models)
