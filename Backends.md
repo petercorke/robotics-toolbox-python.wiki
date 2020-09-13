@@ -1,5 +1,7 @@
 The Toolbox supports a number of backends to display a robot animation or to control a physical robot.
 
+# Available backends
+
 By default, only the PyPlot backend is included in the Toolbox install.  The others require additional installation steps.
 
 ## PyPlot (matplotlib)
@@ -30,10 +32,12 @@ TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
 
 This backend displays the robot in a desktop [Electron](https://www.electronjs.org) window using [three.js](https://threejs.org).
 
+
 TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
 
 ### Installation
 
+Follow the instructions on the [Swift home page](https://github.com/jhavl/swift).
 
 ## CopelliaSim (nee VREP)
 
@@ -44,3 +48,33 @@ TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
 ### Installation
 
 ADD DETAILS FOR COPSIM, CONFIGURATION
+
+# Backend API
+
+The backend supports a simple API defined in `backends/Connector.py`
+
+
+ * `launch()` launch the external program with an empty or
+        specific scene as defined by args
+
+
+* `step()` requests the external program to make a time step
+        of defined time updating the state of the environment, including all robots, as defined by
+        the robot's actions.
+
+ * `add()` adds a robot to the external environment. robot must
+        be of an appropriate class. This adds a robot object to a list of
+        robots which will act upon the step() method being called.
+
+ * `remove()` remove(robot) removes the robot to the external environment.
+
+ * `reset()`
+        '''
+        state = reset() triggers the external program to reset to the
+        original state defined by launch
+
+
+ * `restart()` request the external program to close and relaunch
+        to the state defined by launch
+
+ * `close()` requests that the external program to gracefully close
