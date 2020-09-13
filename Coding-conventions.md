@@ -11,7 +11,7 @@ All public functions should have docstrings written using Restructured Text (reS
 
 - We use the **standard** not Google or NumPy conventions.
 
-- Each doctstring is layed out as
+- Each doctstring is layed out as:
 
 ```
 """
@@ -45,6 +45,7 @@ Examples::
 """
 ```
 
+- for a vector argument that is passed to `spatialmath.base.argcheck.isvector` the type is `array-like` as used in Numpy.
 - In the "descriptive text", if you refer to variables in the use case put them in double backticks, ie. ``` ``q`` ```
 - Code examples are good, use them if you can, they make the code more _real_.
 - Use math notation :math:``LaTeX math expression, no $ required``, but make sure to change the docstring a raw string, ie. start it
@@ -66,3 +67,7 @@ We use [LGTM](https://lgtm.com) to analyse and display code quality, we aim for 
 We strive to be Pythonic rather than MATLABish.
 
 - we prefer ``for x in X`` rather than ``for i in range()`` and indexing.  If ``X`` is a NumPy array then ``x`` iterates over matrix rows.  If we do need an index as well as the object, then use `enumerate()`.
+- we test arguments for appropriateness and raise a `ValueError` or `TypeError`
+- for argument checking we use `spatialmath.base.argcheck`
+  - we test for a scalar argument using `isscalar`
+  - we test for a vector argument using `isvector` which accepts a Python list, tuple or NumPy array
