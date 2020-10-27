@@ -102,10 +102,12 @@ More details, maybe equations.  Note that maths set using `.. math::` is always 
 Example are best done with the [sphinx-autorun extension](https://pypi.org/project/sphinx-autorun)
 
 ```
+Example:
+
 .. runblock:: pycon
 
-    >>> line 1
-    >>> line 2
+        >>> line 1
+        >>> line 2
 ```
 
 which will run the code and insert the output into the documentation.  The code is run in a fresh Python instance, so you need to specify all dependencies, ie.
