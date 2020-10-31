@@ -1,5 +1,8 @@
 Each method is documented by its doctoring in [reStructuredText format for processing by Sphinx](https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html)
 
+We use the **standard** not Google or NumPy conventions.
+
+
 The layout of the doc strings is as follows
 
 ## Header
@@ -25,10 +28,23 @@ Type is given as:
 - Python native type like float, int, str
 - list should specify what of, ie. "list of X"
 - NumPy arrays are written as ndarray(n), ndarray(n,m), where the shape is given in the parentheses
-- array_like, means list, tuple or NumPy array, ie. can be given to `spatialmath.base.getvector` or NumPy
+```
+:type: ndarray(3,n)
+```
+- `array_like`, means list, tuple or NumPy array, ie. can be given to `spatialmath.base.getvector` or NumPy
 - SE3 instance
 
-Don't put the types in double back ticks
+Other points:
+
+- Don't put the types in double back ticks
+- when referring to NumPy use this particular capitalisation `NumPy`
+- **do not write** any of these forms
+```
+:type: NumPy ndarray(3,n)
+:type: numpy.ndarray(3,n)
+:type: np.ndarray(3,n)
+:type: NumPy array with shape=(3,n)
+```
 
 ## Return values
 
@@ -37,7 +53,9 @@ Don't put the types in double back ticks
 :rtype var: the variable type
 ```
 
-for example
+The same rules for naming types as above applies here.
+
+For example
 
 ```
 :return: An SO(3) matrix
@@ -99,6 +117,7 @@ More details, maybe equations.  Note that maths set using `.. math::` is always 
 
 ## Examples
 
+Code examples are good, use them if you can, they make the code more _real_.
 Example are best done with the [sphinx-autorun extension](https://pypi.org/project/sphinx-autorun)
 
 ```
@@ -129,6 +148,21 @@ You can also specify line numbers
     >>> line 1
     >>> line 2
 ```
+
+The advantage over cutting and pasting Python console output are:
+
+- this is way quicker
+- output is always uptodate and reflects changes in formatting
+
+## Including mathematical notation
+
+This is to be encouraged
+
+- follow the symbol and typographic conventions of Robotics, Vision and Control.
+- for inline equation use :math:``LaTeX math expression, no $ required``
+- **ensure that the docstring is a raw string**, ie. start it off with `r"""` 
+- for a display equation use the directive `.. math::`, unfortunately these are always centred
+
 
 ## Other headings
 
