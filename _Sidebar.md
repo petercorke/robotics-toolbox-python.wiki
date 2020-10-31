@@ -3,7 +3,6 @@
 - [Key concepts](Key-concepts)
 - [Working with Jupyter](Working-with-Jupyter)
 - [What about Simulink?](What-about-Simulink)
-- [Coding conventions](Coding-conventions)
 
 ## Robot arms
 - [Models](Models)
@@ -11,12 +10,24 @@
 - [Kinematics](Kinematics)
 - [Dynamics](Dynamics)
 
+## Development (current)
+
+- [Coding conventions](Coding-conventions)
+- [Documentation conventions](Documentation-convention)
+
 
 ## OLD
+
+### Student team
+
 - [Task allocation](Task-Allocation)
+
+
+### Early design ideas
+
 - [Coding standard](Coding-Standard)
+- [Documentation format](Documentation-format)
 - [Argument handling](Argument-handling)
 - [Variable number of return arguments](Variable-number-of-return-arguments)
-- [Documentation format](Documentation-format)
-- [Robot models](Robot-models)
 - [Examples](Examples)
+- [Robot models](Robot-models)
