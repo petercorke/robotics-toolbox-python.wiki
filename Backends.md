@@ -26,6 +26,8 @@ Options exist to:
 
 This backend displays the robot in 3D in a browser window using Javascript and [vpython](https://vpython.org).
 
+![VPython Puma robot](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/vpython_puma.png)
+
 ```
 >>> import roboticstoolbox as rtb
 >>> env = rtb.backends.VPython()
