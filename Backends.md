@@ -26,7 +26,27 @@ Options exist to:
 
 This backend displays the robot in 3D in a browser window using Javascript and [vpython](https://vpython.org).
 
-TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
+```
+>>> import roboticstoolbox as rtb
+>>> env = rtb.backends.VPython()
+>>> env.launch()
+>>> p560 = rtb.models.DH.Puma560()
+>>> env.add(0, 'Puma560', p560)
+>>> qt = rp.tools.trajectory.jtraj(puma.qz, puma.qr, 50)
+>>> for q in qt.q:
+>>>     time.sleep(1/50)  # Optional: Slow down the visual update rate
+>>>     env.step(puma, q=q)
+```
+![VPython Puma robot animation](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/vpython_puma_animation.gif)
+
+If you wish to record the scene, it is recommended to slow the robot down and record in a slow rate. Trying to record in high fps can lag and jumble the resulting video.
+```
+>>> env.record_start(5)  # Record at 5 fps
+>>> for q in qt.q:
+>>>     time.sleep(1/5)
+>>>     env.step(puma, q=q)
+>>> env.record_stop('vpython_video.mp4', save_fps=25)  # Save the resulting file at 25 fps
+```
 
 ## Swift
 
