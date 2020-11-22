@@ -24,7 +24,12 @@ Frame <img src="https://render.githubusercontent.com/render/math?math=\{L_{k}\}"
 * `Ts` is an `SE3` object, possibly identity, from precomputing the constant part of the ETS <img src="https://render.githubusercontent.com/render/math?math={}^{k-1} \mathbf{T}_j">
 * `A(q)` is an `SE3` object representing <img src="https://render.githubusercontent.com/render/math?math={}^{k-1} \mathbf{T}_j \mathbf{Q}_j(q)">
 
-With respect to Featherstone's notation, the arrows are reversed.
+## Comparison with Featherstone's notation
+
+* “Robot Dynamics Algorithms”, R. Featherstone, volume 22, Springer International Series in Engineering and Computer Science, Springer, 1987.
+* “A beginner’s guide to 6-d vectors (part 1)”, R. Featherstone, IEEE Robotics Automation Magazine, 17(3):83-94, Sep. 2010.
+
+The most obvious difference is that the sense of the coordinate transformations reversed.  Although arrows are drawn from the parent frame to the child frame, the variables Xj(i) and XT(i) transform quantities from the child frame to the parent frame.  This means that:
 
 * Xj(i) is the inverse of `v`
 * XT(i) is the inverse of `Ts`
