@@ -24,4 +24,10 @@ Frame <img src="https://render.githubusercontent.com/render/math?math=\{L_{k}\}"
 * `Ts` is an `SE3` object, possibly identity, from precomputing the constant part of the ETS <img src="https://render.githubusercontent.com/render/math?math={}^{k-1} \mathbf{T}_j">
 * `A(q)` is an `SE3` object representing <img src="https://render.githubusercontent.com/render/math?math={}^{k-1} \mathbf{T}_j \mathbf{Q}_j(q)">
 
-With respect to Featherstone's notation.
+With respect to Featherstone's notation, the arrows are reversed.
+
+* Xj(i) is the inverse of `v`
+* XT(i) is the inverse of `Ts`
+* Xup = Xj(i) XT(I) is the inverse of `A(q)`
+
+At some future point we may keep Featherstone's quantities in the ELink object.
