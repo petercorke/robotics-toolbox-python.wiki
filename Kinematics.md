@@ -59,14 +59,14 @@ T = puma.fkine(puma.qn)
 sol = puma.ikine_XX(T)
 ```
 
-| Method      | Time (μs)      | Residual     |
+| Method      | Time (ms)      | Residual     |
 | ----------  | -------------: | -------: |
-| `ikine_a`   |       | 0 |
-| `ikine_LM`  |         | 8.8e-11 |
-| `ikine_LMS` |                | 2.3e-6  |
-| `ikine_unc` |         | 4.2e-6 |
-| `ikine_con` |         | 7.2e-6 |
-| `ikine_min` |        | 1.0e-5 |
+| `ikine_a`   | 0.34      | 0 |
+| `ikine_LM`  |  6.6       | 8.8e-11 |
+| `ikine_LMS` |  3.8              | 2.3e-6  |
+| `ikine_unc` |  180       | 4.2e-6 |
+| `ikine_con` |  73       | 7.2e-6 |
+| `ikine_min` |  131      | 1.0e-5 |
 
 
 The SciPy based mimimizers are slow because they use a scalar cost measure and must numerically compute a Jacobian in order to solve.
