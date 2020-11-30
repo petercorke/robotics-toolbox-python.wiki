@@ -80,23 +80,22 @@ The backend supports a simple API defined in `backends/Connector.py`
         specific scene as defined by args
 
 
-* `step()` requests the external program to make a time step
+* `step(dt)` requests the external program to make a time step
         of defined time updating the state of the environment, including all robots, as defined by
         the robot's actions.
 
- * `add()` adds a robot to the external environment. robot must
-        be of an appropriate class. This adds a robot object to a list of
-        robots which will act upon the step() method being called.
+ * `id = add(object)` adds an object to the external environment. If object is a robot, it must
+        be of an appropriate class. This adds the object to a list of
+        which will act upon the step() method being called. This method returns the id of the object.
 
- * `remove()` remove(robot) removes the robot to the external environment.
+ * `remove(id)` removes the specified object from the external environment.
 
- * `reset()`
-        '''
-        state = reset() triggers the external program to reset to the
+ * `reset()` triggers the external program to reset to the
         original state defined by launch
-
 
  * `restart()` request the external program to close and relaunch
         to the state defined by launch
 
  * `close()` requests that the external program to gracefully close
+
+ * `hold()` requests that the external program stays open, will prevent Python from exiting the script.
