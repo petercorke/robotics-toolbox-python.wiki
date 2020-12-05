@@ -57,6 +57,7 @@ The elements of the tuple `sol` include at least:
 puma = rtb.models.DH.Puma560()
 T = puma.fkine(puma.qn)
 sol = puma.ikine_XX(T)
+print("residual = ", np.linalg.norm(T - puma.fkine(sol.q)))
 ```
 
 | Method      | Time (ms)      | Residual     |
