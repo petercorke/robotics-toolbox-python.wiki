@@ -24,8 +24,8 @@ Inverse kinematics (IK) is the joint coordinates required to achieve a given end
 | `ikine_a`   | `ikine6s`      | analytic | no           | For specific DHRobots only |
 | `ikine_LM`  | `ikine`        | numeric  | no           | Levenberg-Marquadt with global search option |
 | `ikine_LMS` |                | numeric  | no           | Levenberg-Marquadt with Sugihara's tweak |
-| `ikine_unc` | `ikunc`        | numeric  | no           | Uses SciPy.minimize, user cost function, stiffness |
-| `ikine_con` | `ikcon`        | numeric  | yes          | Uses SciPy.minimize, user cost function, stiffness |
+| `ikine_min` | `ikunc`        | numeric  | no           | Uses SciPy.minimize, user cost function, stiffness |
+| `ikine_min(qlim=True)` | `ikcon`        | numeric  | yes          | Uses SciPy.minimize, user cost function, stiffness |
 
 
 All methods take optional method-specific arguments and return a named tuple
@@ -65,8 +65,8 @@ print("residual = ", np.linalg.norm(T - puma.fkine(sol.q)))
 | `ikine_LM`  |  6.9       | 8.8e-11 |
 | `ikine_LMS` |  3.8              | 2.2e-6  |
 | `ikine_unc` |  45       | 1.3e-7 |
-| `ikine_con` |  1500       | 1.0e-5 |
-| `ikine_min` |  131      | 1.0e-5 |
+| `ikine_min` |  1500       | 1.0e-5 |
+| `ikine_min(qlim=True)` |  131      | 1.0e-5 |
 
 ### 7DOF robot
 
@@ -81,8 +81,8 @@ print("residual = ", np.linalg.norm(T - puma.fkine(sol.q)))
 | ----------  | -------------: | -------: |
 | `ikine_LM`  |  9.1       | 1.5e-11 |
 | `ikine_LMS` |  11              | 3.6e-6  |
-| `ikine_unc` |  75       | 4.5e-8 |
-| `ikine_con` |  1600       | 1.6e-7 |
+| `ikine_min` |  75       | 4.5e-8 |
+| `ikine_min(qlim=True)` |  1600       | 1.6e-7 |
 
 The SciPy based mimimizers are slow because they use a scalar cost measure and must numerically compute a Jacobian in order to solve.
 
