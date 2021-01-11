@@ -65,8 +65,8 @@ print("residual = ", np.linalg.norm(T - puma.fkine(sol.q)))
 | `ikine_LM`  |  6.9       | 8.8e-11 |
 | `ikine_LMS` |  3.8              | 2.2e-6  |
 | `ikine_unc` |  45       | 1.3e-7 |
-| `ikine_min` |  1500       | 1.0e-5 |
-| `ikine_min(qlim=True)` |  131      | 1.0e-5 |
+| `ikine_min` |  131      | 1.0e-5 |
+| `ikine_min(qlim=True)`  |   1500  | 1.0e-5 |
 
 ### 7DOF robot
 
