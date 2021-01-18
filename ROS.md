@@ -45,7 +45,7 @@ Through multithreading we can create a ros node which can publish velocity comma
 Through another thread we can have a subscriber which listens to `state_topic` and returns useful robot state information.
 
 ### Issues
-How to get updates from `robot.dq` to the publisher?
+How to get updates from `robot.qd` to the publisher?
 
 We can use a Queue and perhaps wrap the setter to send the updated `qd` values to the publisher.
 
