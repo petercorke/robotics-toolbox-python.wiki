@@ -49,6 +49,8 @@ How to get updates from `robot.qd` to the publisher?
 
 We can use a Queue and perhaps wrap the setter to send the updated `qd` values to the publisher.
 
+Instead use the `step()` method to update the `qd` being sent to the robot.
+
 
 
 
