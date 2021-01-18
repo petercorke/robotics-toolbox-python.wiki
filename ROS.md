@@ -14,7 +14,7 @@ and the actual driver is created with
 
 ```
 # This will launch a ros core, or connect to local roscore, or a remote roscore
-env.launch(core=True, ros_master_uri=localhost, ros_ip=192.168.0.1)
+env.launch(core=True, ros_master_uri='http://localhost:11311', ros_ip=192.168.0.1)
 ```
 
 where `roscore` can be started or the toolbox can use an existing roscore. If roscore is running remotely, the URI and IP can be supplied via arguments to the launch function.
