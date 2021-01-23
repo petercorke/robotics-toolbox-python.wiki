@@ -45,13 +45,18 @@ The elements of the tuple `sol` include at least:
 | `residual`   | float       | final value of cost function                  |
 
 
-## Analytical solutions
-
 ## Numerical solutions
 
-## Performance
+These IK solvers minimise a scalar measure of error between the current  and the desired end-effector pose.  The measure is the squared-norm of a 6-vector comprising:
 
-### 6DOF robot
+* translational error (a 3-vector)
+* the orientation error as an Euler vector (angle/axis form encoded as a 3-vector)
+
+The SciPy based mimimizers are slow because they use a scalar cost measure and must numerically compute a Jacobian in order to solve.
+
+### Performance
+
+#### 6DOF robot
 ```python
 puma = rtb.models.DH.Puma560()
 T = puma.fkine(puma.qn)
@@ -59,16 +64,44 @@ sol = puma.ikine_XX(T)
 print("residual = ", np.linalg.norm(T - puma.fkine(sol.q)))
 ```
 
-| Method      | Time (ms)      | Residual     |
-| ----------  | -------------: | -------: |
-| `ikine_a`   | 0.34      | 1.5e-16 |
-| `ikine_LM`  |  6.9       | 8.8e-11 |
-| `ikine_LMS` |  3.8              | 2.2e-6  |
-| `ikine_unc` |  45       | 1.3e-7 |
-| `ikine_min` |  131      | 1.0e-5 |
-| `ikine_min(qlim=True)`  |   1500  | 1.0e-5 |
+|        Operation        | Time (ms) |  Error   |
+| :---------------------- | :-------: | :------: |
+| `ikine_a`               |      0.35 | 2.23e-16 |
+| `ikine_LM`              |       7.8 | 8.79e-11 |
+| `ikine_LMS`             |       4.5 | 2.28e-06 |
+| `ikine_min(qlim=False)` |        45 | 1.29e-07 |
+| `ikine_min(qlim=True)`  |   1.6e+03 | 1.56e-07 |
 
-### 7DOF robot
+For `ikine_min` without joint limits we can request different optimization methods (the default is `SLSQP`) to be used
+
+|    Solver    | Time (μs) |  Error   |
+| :----------- | --------: | -------: |
+| `Nelder-Mead`  |   2.9e+02 |   0.0988 |
+| `Powell`       |   6.5e+02 | 3.53e-12 |
+| `CG`           |   2.9e+02 | 1.27e-07 |
+| `BFGS`         |   1.2e+02 | 1.28e-07 |
+| `L-BFGS-B`     |        64 |    1e-07 |
+| `TNC`          |   1.7e+02 |  0.00559 |
+| `SLSQP`        |        44 | 1.29e-07 |
+| `trust-constr` |   2.3e+02 | 1.45e-07 |
+
+
+The methods `Newton-CG`, `dogleg`, `trust-ncg`, `trust-exact`, `trust-krylov` all require a Jacobian matrix to be passed.
+
+For `ikine_min` **with** joint limits we can request different optimization methods (the default is `trust-constr`) to be used
+
+|     Solver     | Time (ms) |  Error   |
+| :------------: | :-------: | :------: |
+| `Powell`       |   6.5e+02 | 1.94e-12 |
+| `L-BFGS-B`     |        67 | 1.03e-07 |
+| `TNC`          |   1.7e+02 |     0.04 |
+| `SLSQP`        |        48 | 1.35e-07 |
+| `trust-constr` |   1.6e+03 | 1.56e-07 |
+
+Interesting attempting constrained optimisation using methods `Nelder-Mead`, `CG`, `BFGS` does not raise an error, they just silently ignore the constraints.  Once again, the methods `Newton-CG`, `dogleg`, `trust-ncg`, `trust-exact`, `trust-krylov` all require a Jacobian matrix to be passed.
+
+
+#### 7DOF robot
 
 ```python
 puma = Panda()
@@ -84,7 +117,33 @@ print("residual = ", np.linalg.norm(T - puma.fkine(sol.q)))
 | `ikine_min` |  75       | 4.5e-8 |
 | `ikine_min(qlim=True)` |  1600       | 1.6e-7 |
 
-The SciPy based mimimizers are slow because they use a scalar cost measure and must numerically compute a Jacobian in order to solve.
+
+
+## Analytical solutions
+
+Only the `DH/Puma560` robot model has an analytic solution method `ikine_a(T, config)`.
+
+Such a method could be added to any other robot class, including any [custom class that you might write](https://github.com/petercorke/robotics-toolbox-python/tree/master/roboticstoolbox/models/DH).
+
+For the class of robots that have 6 joints and a spherical wrist, the Toolbox provides additional support. First define a method in your class
+
+```
+def ikine_a(self, T, config):
+    return self.ikine_6s(T, config, func)
+```
+
+where `func` is a local function `func(robot, T, config)` that solves for the first three joints, given `T` which is the pose of the wrist centre with respect to the base.  `config` is a pose configuration string.  For the Puma robot this is
+
+| Letter |  Meaning  |
+| :----- | :-------: |
+|l       | Choose the left-handed configuration |
+|r       | Choose the right-handed configuration |
+|u       | Choose the elbow up configuration |
+|d       | Choose the elbow down configuration |
+|n       | Choose the wrist not-flipped configuration |
+|f       | Choose the wrist flipped configuration |
+
+but you can choose whatever is appropriate for your robot.
 
 # Robots with multiple end effectors
 
