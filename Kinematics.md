@@ -132,7 +132,11 @@ def ikine_a(self, T, config):
     return self.ikine_6s(T, config, func)
 ```
 
-where `func` is a local function `func(robot, T, config)` that solves for the first three joints, given `T` which is the pose of the wrist centre with respect to the base.  `config` is a pose configuration string.  For the Puma robot this is
+where:
+
+* `ikine_6s` is a method of the `DHRobot` class
+* `func` is a local function `func(robot, T, config)` that solves for the first three joints, given `T` which is the pose of the wrist centre with respect to the base.  
+* `config` is a pose configuration string.  For example, the Puma robot defines this as
 
 | Letter |  Meaning  |
 | :----- | :-------: |
@@ -144,6 +148,24 @@ where `func` is a local function `func(robot, T, config)` that solves for the fi
 |f       | Choose the wrist flipped configuration |
 
 but you can choose whatever is appropriate for your robot.
+
+# Base and tool transforms
+
+All robot classes support a `base` transform.  This defines the pose of the robot's base with respect to the world frame and is by default null transform (identity matrix).
+
+`DHRobot` objects support a `tool` transform.  This defines the tip of the robot's end-effector with respect to the final link frame, which is typically inside the spherical wrist. By default this is a null transform (identity matrix).
+Note that some robot models describe the tool transform using DH parameters, see [Section 5 of this tutorial](https://petercorke.com/robotics/denavit-hartenberg-notation-for-common-robots/). 
+
+# Joint offsets
+
+`DHRobot` support a joint offset which is important since often the required zero-angle configuration is not what the user or robot controller considers the zero-angle configuration, due to the constraints imposed by DH notation.
+
+For forward kinematics the joint offsets are added to yield the "kinematic" joint angles, and then the forward kinematics are computed.  This occurs within the `A` method of the `DHLink` class.  This means that the offsets are the kinematic joints angles corresponding to the user's zero-angle configuration. 
+
+Jacobian calculation use the `A` method so joint offsets are taken into consideration.
+
+Numerical inverse kinematics use the `fkine` method so joint offsets are taken into consideration. Analytical inverse kinematics explicitly **subtract** the offset in the `ikine_6s` method.
+
 
 # Robots with multiple end effectors
 
