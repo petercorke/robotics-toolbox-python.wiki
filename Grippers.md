@@ -33,3 +33,8 @@ GRIPPER1+-F1
 and `GRIPPER1` is now a named end-effector of the robot, ie. it can be used to compute FK, IK, Jacobians etc.
 
 If the `Gripper` class inherited from `ELink` then it could be the final link in the branch and can conveniently provide the static offset, gripper name etc.  A reference to it would appear in the EE list of the robot.  The Gripper subclass would have additional attributes that hold the finger sub-tree, and additional methods that allow a user program to control the gripper.  We could use `isinstance()` to determine if the link is a regular link or a gripper.
+
+## Jesse 25/01/21
+
+How to add a gripper to an existing robot, say a UR gripper to a Panda?
+
