@@ -2,6 +2,7 @@
 - [Background](Background)
 - [Key concepts](Key-concepts)
 - [Working with Jupyter](Working-with-Jupyter)
+- [Working from the command line](rtbtool)
 - [What about Simulink?](What-about-Simulink)
 - [Contributing](Contributing)
 
