@@ -14,12 +14,20 @@ see [detailed doc string conventions here](https://github.com/petercorke/robotic
 At the top of each file we import packages in the following order
 
 - Standard Python packages
-- NumPy
-- SciPy
+- NumPy: `import numpy as np`
+- SciPy: `import script as sp`
 - Matplotlib
-- Spatial Math Toolbox 
+  - `import matplotlib as mpl`
+  - `import matplotlib.pyplot as ppt`
+  - `import mpl_toolkits.mplot3d` as mpl3d`
+- Spatial Math Toolbox
+  - `import spatialmath as sm`
+  - `from spatialmath import base`
 - Robotics Toolbox
-- all others
+  - for toolbox code, to avoid circular imports always just import the required class, eg. `from roboticstoolbox.module import class`
+  - for application code, `import roboticstoolbox as rtb`
+- all other imports
+
 
 # Unit testing
 
