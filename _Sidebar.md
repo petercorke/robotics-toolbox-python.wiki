@@ -25,9 +25,6 @@
 
 ## OLD
 
-### Student team
-
-- [Task allocation](Task-Allocation)
 
 
 ### Early design ideas
