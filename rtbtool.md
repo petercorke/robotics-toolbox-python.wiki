@@ -45,7 +45,7 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   --backend BACKEND, -b BACKEND
-                        specify graphics frontend
+                        specify graphics backend
   --color COLOR, -c COLOR
                         specify terminal color scheme (neutral, lightbg, nocolor, linux), linux is for dark mode
   --confirmexit CONFIRMEXIT, -x CONFIRMEXIT
@@ -54,10 +54,10 @@ optional arguments:
                         input prompt
   --resultprefix RESULTPREFIX, -r RESULTPREFIX
                         execution result prefix, include {} for execution count number
-  --showassign, -a      display the result of assignments
+  --noshowassign, -a    do not display the result of assignments
 ```
 
-You can provide a script which runs in the same context, ie. with those packages imported.  It is also possible to set the input and result prompts.  
+You can provide a script which runs in the same context, ie. with those packages imported.  It is also possible to set the input (`--prompt`) and result (`--resultprefix`) prompts.  
 
 `--showassign, -a` means that the result of an assignment 
 
