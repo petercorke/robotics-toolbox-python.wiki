@@ -11,6 +11,7 @@
 - [Backends](Backends)
 - [Kinematics](Kinematics)
 - [Dynamics](Dynamics)
+- [Trajectories](Trajectories)
 - [Rigid body tree definitions](Link-frame-and-joint-definitions)
 - [Grippers](Grippers)
 - [ROS](ROS)
