@@ -14,6 +14,7 @@
 - [Rigid body tree definitions](Link-frame-and-joint-definitions)
 - [Grippers](Grippers)
 - [ROS](ROS)
+- [RTB data package](The-data-package)
 
 ## Development (current)
 
