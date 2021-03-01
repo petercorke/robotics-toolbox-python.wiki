@@ -5,6 +5,7 @@
 - [Working from the command line](rtbtool)
 - [What about Simulink?](What-about-Simulink)
 - [Contributing](Contributing)
+- [Common Issues](Cpmmon Issues)
 
 ## Robot arms
 - [Models](Models)
