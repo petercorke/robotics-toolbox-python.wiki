@@ -1,1 +1,18 @@
 There are some common issues which may be encountered while using the toolbox.
+
+### Toolbox Volatility
+
+The toolbox is still in beta stage and thus has frequent and often breaking changes. We follow the [Semantic Versioning](https://semver.org/) guidlines.
+
+#### Installed off PiPI?
+
+You can update the toolbox:
+`pip install --upgrade roboticstoolbox-python` and this should update `spatialmath-python` and `swift` as required.
+
+#### Installed using Github Version?
+
+If you update the toolbox through `git pull` and reinstall (if not using an interactive install) you will also need to use the Github version of [Swift](https://github.com/jhavl/swift) and [Spatialmath](https://github.com/petercorke/spatialmath-python) and pull the latest changes (and reinstall if required) from those.
+
+### Odd behaviour from Swift
+
+Try clearing the browser cache.
