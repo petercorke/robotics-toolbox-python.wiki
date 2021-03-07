@@ -24,7 +24,7 @@ Options exist to:
 
 ## VPython
 
-This backend displays the robot in 3D in a browser window using Javascript and [vpython](https://vpython.org).
+This backend displays the robot in 3D in a browser window using Javascript and [vpython](https://vpython.org).  At the moment it only works with models defined using DH notation and requires STL meshes.
 
 ![VPython Puma robot](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/vpython_puma.png)
 
@@ -33,11 +33,7 @@ This backend displays the robot in 3D in a browser window using Javascript and [
 >>> env = rtb.backends.VPython()
 >>> env.launch()
 >>> p560 = rtb.models.DH.Puma560()
->>> env.add(0, 'Puma560', p560)
->>> qt = rp.tools.trajectory.jtraj(puma.qz, puma.qr, 50)
->>> for q in qt.q:
->>>     time.sleep(1/50)  # Optional: Slow down the visual update rate
->>>     env.step(puma, q=q)
+>>> p560.plot(qt.q, backend='vpython')
 ```
 ![VPython Puma robot animation](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/vpython_puma_animation.gif)
 
@@ -52,8 +48,14 @@ If you wish to record the scene, it is recommended to slow the robot down and re
 
 ## Swift
 
-This backend displays the robot in a desktop [Electron](https://www.electronjs.org) window using [three.js](https://threejs.org).
+Swift displays in a web browser table using [three.js](https://threejs.org).  At the moment it only works with models defined using URDF and can use STL or Collada meshes.
 
+```
+>>> import roboticstoolbox as rtb
+>>> p560 = rtb.models.URDF.Puma560()
+>>> qt = rtb.tools.trajectory.jtraj(p560.qz, p560.qr, 50)
+>>> p560.plot(qt.q)
+```
 
 TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
 
@@ -99,3 +101,5 @@ The backend supports a simple API defined in `backends/Connector.py`
  * `close()` requests that the external program to gracefully close
 
  * `hold()` requests that the external program stays open, will prevent Python from exiting the script.
+
+* `getframe()` return a PIL image for current frame if possible
