@@ -26,8 +26,6 @@ Options exist to:
 
 This backend displays the robot in 3D in a browser window using Javascript and [vpython](https://vpython.org).  At the moment it only works with models defined using DH notation and requires STL meshes.
 
-![VPython Puma robot](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/vpython_puma.png)
-
 ```
 >>> import roboticstoolbox as rtb
 >>> env = rtb.backends.VPython()
@@ -58,6 +56,24 @@ Swift displays in a web browser table using [three.js](https://threejs.org).  At
 ```
 
 TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
+
+# Using the backend
+
+The simplest way is using `plot` with a `backend` option as shown above.  The alternative is to create a backend environment
+
+```
+from roboticstoolbox.backends.BACKEND import BACKEND
+env = BACKEND()
+
+# where BACKEND is PyPlot, VPython or Swift
+
+env.launch()  # start the backend
+env.add(robot)  # add a robot to the backend
+
+for ...:
+    robot.q = some value
+    env.step()
+```
 
 ### Installation
 
@@ -100,6 +116,12 @@ The backend supports a simple API defined in `backends/Connector.py`
 
  * `close()` requests that the external program to gracefully close
 
- * `hold()` requests that the external program stays open, will prevent Python from exiting the script.
+ * `hold()` requests that the external program stays open, will prevent Python from exiting the script.  Is blocking
 
 * `getframe()` return a PIL image for current frame if possible
+
+# TODO
+
+* tidy up objects that can be added,  they should have a common superclass with abstract methods that addables must have
+* teach panel, this is still an underscore function.
+* `getframe` method.  Can we make this work for VPython and Swift?  We have too many different ways of recording movies, need to unify
