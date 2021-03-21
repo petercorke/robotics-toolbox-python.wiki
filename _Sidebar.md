@@ -4,9 +4,9 @@
 - [Working with Jupyter](Working-with-Jupyter)
 - [Working from the command line](rtbtool)
 - [What about Simulink?](What-about-Simulink)
-- [Contributing](Contributing)
+- [Contributing](How to contribute)
 - [Common Issues](Common-Issues)
-
+- [Contributors](Contributors)
 ## Robot arms
 - [Models](Models)
 - [Backends](Backends)
