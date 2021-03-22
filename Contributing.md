@@ -35,7 +35,6 @@ If you want to contribute, and you're thinking about a big chunk of work, post a
 
 ## Trajectory generators
 
-- Lots of scope here
 - More trajectory generators, perhaps multiple point to point
 
 ## Backends
