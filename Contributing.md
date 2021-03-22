@@ -8,6 +8,8 @@ A contribution is ideally
 - well documented, using Sphinx + ReStructured Text and adheres to the [documentation conventions](https://github.com/petercorke/robotics-toolbox-python/wiki/Documentation-convention)
 - tested before submission, and has unit tests for the new functionality
 
+If you want to contribute, and you're thinking about a big chunk of work, post an issue with new feature tag, and we can discuss the approach before you invest too much time.
+
 # What needs doing
 
 ## Housekeeping
@@ -22,6 +24,14 @@ A contribution is ideally
 - DHFactor
 - Robust/global search IK
 
+## Dynamics
+
+- Symbolic simplification/factorization of rigid-body dynamics
+- Use Featherstone's ABA to compute forward dynamics
+- Integrate with PyBullet, i.e. map the `ERobot` class to a form that allows us to exploit PyBullet goodness
+- Floating base dynamics
+- Dynamics of closed kinematic loops- Integration of dynamics with some control design/dynamic simulation framework
+- Integration with capability like the compliant joint toolbox
 
 ## Trajectory generators
 
@@ -37,12 +47,4 @@ A contribution is ideally
 - Mobile robotics functions are on branch Kristian-dev-updated, and are modelled on the MATLAB version but have no test code or documentation
 
 
-## Dynamics
 
-- Symbolic simplification/factorization of rigid-body dynamics
-- Integration of dynamics with some control design/dynamic simulation framework
-- Integration with capability like the compliant joint toolbox
-- Floating base dynamics
-- Dynamics of closed kinematic loops
-
-If you want to contribute, and you're thinking about a big chunk of work, post an issue with new feature tag, and we can discuss the approach before you invest too much time.
