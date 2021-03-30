@@ -23,6 +23,7 @@ If you want to contribute, and you're thinking about a big chunk of work, post a
 - Additional DH convention models, there are lots from the MATLAB version that haven't been ported across
 - DHFactor
 - Robust/global search IK
+- Interface to OpenRAVEs IK generation toolset
 
 ## Dynamics
 
