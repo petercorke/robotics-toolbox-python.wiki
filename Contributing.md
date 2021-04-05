@@ -20,11 +20,14 @@ If you want to contribute, and you're thinking about a big chunk of work, post a
 - Benchmarking and performance optimisation
 
 ## Kinematics
+- Robust/global search IK
+- Symbolic IK solutions, perhaps
+  - interface to OpenRAVEs IK generation toolset
+  - interface/integrate with [SYMORO](https://github.com/symoro/symoro), written in Python 2
 - Improve URDF/xacro subsystem to give good reports of parse errors, with line numbers
 - Additional DH convention models, there are lots from the MATLAB version that haven't been ported across
 - DHFactor
-- Robust/global search IK
-- Interface to OpenRAVEs IK generation toolset
+
 
 ## Dynamics
 
