@@ -17,6 +17,8 @@ If you update the toolbox through `git pull` and reinstall (if not using an inte
 
 Due to the C extensions built into the toolbox and Swift, if the C extensions have been modified, you will need to reinstall the corresponding package to rebuild the C extension. This is required even if you did an interactive install.
 
+When in doubt, do `pip install .` when you are located in the top level directory of the package. This will uninstall the package if installed, and then reinstall it. Use `pip install -e .` to do an interactive install/reinstall. Note that you may need to do this for the toolbox as well as for Swift.
+
 ### Odd behaviour from Swift
 
 Try clearing the browser cache, see [this link](https://www.refreshyourcache.com/en/home/) for help.
