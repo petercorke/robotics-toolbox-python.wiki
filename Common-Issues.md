@@ -15,6 +15,8 @@ If the toolbox is installed from Github, you are also required to install [Swift
 
 If you update the toolbox through `git pull` and reinstall (if not using an interactive install) you will also need to use the Github version of [Swift](https://github.com/jhavl/swift) and [Spatialmath](https://github.com/petercorke/spatialmath-python) and pull the latest changes (and reinstall if required) from those.
 
+Due to the C extensions built into the toolbox and Swift, if the C extensions have been modified, you will need to reinstall the corresponding package to rebuild the C extension. This is required even if you did an interactive install.
+
 ### Odd behaviour from Swift
 
-Try clearing the browser cache.
+Try clearing the browser cache, see [this link](https://www.refreshyourcache.com/en/home/) for help.
