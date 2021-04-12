@@ -1,6 +1,7 @@
 ## General
 - [Background](Background)
 - [Key concepts](Key-concepts)
+- [Introduction to robot and link classes](Introduction-to-robot-and-link-classes)
 - [Working with Jupyter](Working-with-Jupyter)
 - [Working from the command line](rtbtool)
 - [What about Simulink?](What-about-Simulink)
