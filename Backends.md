@@ -24,14 +24,12 @@ Options exist to:
 
 ## VPython
 
-This backend displays the robot in 3D in a browser window using Javascript and [vpython](https://vpython.org).  At the moment it only works with models defined using DH notation and requires STL meshes.
+This backend displays the robot in 3D in a browser window using JavaScript and [VPython](https://vpython.org).  At the moment it only works with models defined using DH notation and requires STL meshes.
 
 ```
 >>> import roboticstoolbox as rtb
->>> env = rtb.backends.VPython()
->>> env.launch()
 >>> p560 = rtb.models.DH.Puma560()
->>> p560.plot(qt.q, backend='vpython')
+>>> env = p560.plot(qt.q, backend='vpython')
 ```
 ![VPython Puma robot animation](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/vpython_puma_animation.gif)
 
