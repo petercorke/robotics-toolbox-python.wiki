@@ -44,3 +44,23 @@ To achieve our scenario:
 * the tray shape's parent is the EE link of the Panda, which means that the Link is a subclass of the same type as a shape, *or* that Link objects and shape objects are polymorphic and share key methods.
 
 
+# Collision handling
+
+Every shape has a method to test collision against another shape
+
+```
+obj1.iscollided(obj2)
+```
+
+To handle tests between an object and all objects in a branch of the scene graph perhaps
+
+```
+obj1.iscollided(obj2, recurse=True)
+```
+or
+```
+obj1.iscollided_branch(obj2)
+```
+
+When the object is a Robot it implicitly includes all links of the robot.  To test just a single link of the robot, that link would have to be found by finding the link object and using the `iscollided` method with it.
+
