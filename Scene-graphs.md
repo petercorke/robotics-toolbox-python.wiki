@@ -41,6 +41,6 @@ Maybe the same for color?  Make a branch of the tree go blue.
 To achieve our scenario:
 
 * we add the camera to the `Collection` associated with the shoulder link
-* the tray shape's parent is the EE link of the Panda
+* the tray shape's parent is the EE link of the Panda, which means that the Link is a subclass of the same type as a shape, *or* that Link objects and shape objects are polymorphic and share key methods.
 
 
