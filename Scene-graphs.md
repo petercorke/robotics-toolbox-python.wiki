@@ -28,7 +28,7 @@ What we need to send to Swift after everything is updated is a dict containing a
 
 ## An alpha thought
 
-It could be useful to set an alpha for a branch of the scene graph, for example we could make the table, plates and sausages translucent.  Perhaps the alpha (or a special alpha) for a scene element multiplies the alpha of all its children, so simply by setting the alpha override for the table object would achieve this.
+It could be useful to set an alpha for a branch of the scene graph, for example we could make the table, plates and cakes translucent.  Perhaps the alpha (or a special alpha) for a scene element multiplies the alpha of all its children, so simply by setting the alpha override for the table object would achieve this.
 
 Maybe the same for color?  Make a branch of the tree go blue.
 
