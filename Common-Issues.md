@@ -22,3 +22,5 @@ When in doubt, do `pip install .` when you are located in the top level director
 ### Odd behaviour from Swift
 
 Try clearing the browser cache, see [this link](https://www.refreshyourcache.com/en/home/) for help.
+
+If you are using Safari on Mac, enable [Metal](https://developer.apple.com/metal/) (under experimental features).
