@@ -24,3 +24,11 @@ When in doubt, do `pip install .` when you are located in the top level director
 Try clearing the browser cache, see [this link](https://www.refreshyourcache.com/en/home/) for help.
 
 If you are using Safari on Mac, enable [Metal](https://developer.apple.com/metal/) (under experimental features).
+
+### Visualising robots using Matplotlib in Jupyter or sciview
+
+* Try changing backend to QT `%matplotlib Qt`
+* Try adding this `%matplotlib widgets` to the top of the notebook
+* Or try this `%matplotlib notbook`
+
+
