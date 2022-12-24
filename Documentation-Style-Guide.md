@@ -1,4 +1,3 @@
-# Documentation Style Guide
 
 Use the numpy docstring style. See examples here 
 
