@@ -1,4 +1,7 @@
 ## General
+
+- [Documentation Style Guide](Documentation-Style-Guide)
+- [Typing Style Guide](Typing-Style-Guide)
 - [Background](Background)
 - [Key concepts](Key-concepts)
 - [Introduction to robot and link classes](Introduction-to-robot-and-link-classes)
