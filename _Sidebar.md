@@ -1,5 +1,6 @@
 ## General
 
+- [Frequently asked questions (FAQ)](FAQ)
 - [Documentation Style Guide](Documentation-Style-Guide)
 - [Typing Style Guide](Typing-Style-Guide)
 - [Background](Background)
