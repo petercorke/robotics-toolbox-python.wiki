@@ -2,7 +2,6 @@
 
 - [Frequently asked questions (FAQ)](FAQ)
 - [Documentation Style Guide](Documentation-Style-Guide)
-- [Typing Style Guide](Typing-Style-Guide)
 - [Background](Background)
 - [Key concepts](Key-concepts)
 - [Introduction to robot and link classes](Introduction-to-robot-and-link-classes)
@@ -27,7 +26,6 @@
 
 - [Scene graphs](Scene-graphs)
 - [Coding conventions](Coding-conventions)
-- [Documentation conventions](Documentation-convention)
 
 
 ## OLD
@@ -36,7 +34,6 @@
 
 ### Early design ideas
 
-- [Coding standard](Coding-Standard)
 - [Documentation format](Documentation-format)
 - [Argument handling](Argument-handling)
 - [Variable number of return arguments](Variable-number-of-return-arguments)

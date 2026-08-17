@@ -2,7 +2,7 @@ The Toolbox supports a number of backends to display a robot animation or to con
 
 # Available backends
 
-By default, only the PyPlot backend is included in the Toolbox install.  The others require additional installation steps.
+By default, only the PyPlot backend is included in the Toolbox install.  Swift requires the `swift` optional extra (`pip install roboticstoolbox-python[swift]`).
 
 ## PyPlot (matplotlib)
 
@@ -15,36 +15,16 @@ This backend displays the robot as a _noodle_ using matplotlib graphics.  matplo
 >>> p560.plot(qt.q)
 ```
 
-![Puma robot animation](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/puma_sitting.gif)
+![Puma robot animation](https://github.com/petercorke/robotics-toolbox-python/raw/main/docs/figs/puma_sitting.gif)
 
 Options exist to:
  * attach a velocity or force ellipsoid, 
  * display link frames and joint axes,
  * save the animation to a file as an animated GIF
 
-## VPython
-
-This backend displays the robot in 3D in a browser window using JavaScript and [VPython](https://vpython.org).  At the moment it only works with models defined using DH notation and requires STL meshes.
-
-```
->>> import roboticstoolbox as rtb
->>> p560 = rtb.models.DH.Puma560()
->>> env = p560.plot(qt.q, backend='vpython')
-```
-![VPython Puma robot animation](https://github.com/petercorke/robotics-toolbox-python/raw/master/docs/figs/vpython_puma_animation.gif)
-
-If you wish to record the scene, it is recommended to slow the robot down and record in a slow rate. Trying to record in high fps can lag and jumble the resulting video.
-```
->>> env.record_start(5)  # Record at 5 fps
->>> for q in qt.q:
->>>     time.sleep(1/5)
->>>     env.step(puma, q=q)
->>> env.record_stop('vpython_video.mp4', save_fps=25)  # Save the resulting file at 25 fps
-```
-
 ## Swift
 
-Swift displays in a web browser table using [three.js](https://threejs.org).  At the moment it only works with models defined using URDF and can use STL or Collada meshes.
+Swift displays in a web browser tab using [three.js](https://threejs.org).  At the moment it only works with models defined using URDF and can use STL or Collada meshes.
 
 ```
 >>> import roboticstoolbox as rtb
@@ -53,7 +33,19 @@ Swift displays in a web browser table using [three.js](https://threejs.org).  At
 >>> p560.plot(qt.q)
 ```
 
-TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
+See `docs/source/intro.rst` for a worked Panda example and a rendered screenshot.
+
+### Installation
+
+`pip install roboticstoolbox-python[swift]`, or follow the instructions on the [Swift home page](https://github.com/jhavl/swift) to install the bleeding-edge version from GitHub.
+
+## ROS
+
+There's a ROS `Connector` backend (`roboticstoolbox/backends/ROS/ROS.py`) — see the separate [ROS](ROS) wiki page (self-labeled work-in-progress).
+
+## CoppeliaSim (nee VREP)
+
+[CoppeliaSim](https://www.coppeliarobotics.com) is a mature and capable cross-platform robot simulation environment with a free licence to use for education. There is currently no `Connector` backend for it in `roboticstoolbox/backends/` — this remains a documented gap/TODO, not a hidden feature; if you need it, you'd be writing it from scratch against the `Connector` API below.
 
 # Using the backend
 
@@ -63,7 +55,7 @@ The simplest way is using `plot` with a `backend` option as shown above.  The al
 from roboticstoolbox.backends.BACKEND import BACKEND
 env = BACKEND()
 
-# where BACKEND is PyPlot, VPython or Swift
+# where BACKEND is PyPlot or Swift
 
 env.launch()  # start the backend
 env.add(robot)  # add a robot to the backend
@@ -72,20 +64,6 @@ for ...:
     robot.q = some value
     env.step()
 ```
-
-### Installation
-
-Follow the instructions on the [Swift home page](https://github.com/jhavl/swift).
-
-## CopelliaSim (nee VREP)
-
-[CopelliaSim](https://www.coppeliarobotics.com) is a mature and capable cross-platform robot simulation environment with a free licence to use for education.
-
-TODO ADD CODE EXAMPLE AND IMAGE/ANIMATION
-
-### Installation
-
-ADD DETAILS FOR COPSIM, CONFIGURATION
 
 # Backend API
 
@@ -116,10 +94,9 @@ The backend supports a simple API defined in `backends/Connector.py`
 
  * `hold()` requests that the external program stays open, will prevent Python from exiting the script.  Is blocking
 
-* `getframe()` return a PIL image for current frame if possible
-
 # TODO
 
 * tidy up objects that can be added,  they should have a common superclass with abstract methods that addables must have
 * teach panel, this is still an underscore function.
-* `getframe` method.  Can we make this work for VPython and Swift?  We have too many different ways of recording movies, need to unify
+* `getframe` method, to return a PIL image for the current frame — not currently implemented on `Connector` at all (removed from this page's API list above, it doesn't exist yet). Would need a unified approach across backends if added.
+* CoppeliaSim backend — still just a placeholder, see above.

@@ -1,50 +1,57 @@
+# Documentation Style Guide
 
-Use the numpy docstring style. See examples here 
-
-[Example NumPy Style Python Docstrings - napoleon 0.7 documentation](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html#example-numpy)
-
-Any directive given in this document super-seeds those given in the style guide above. Our priority is to have **both** excellent generated documentation using Sphinx **and** readable tooltip docstrings.
+RTB uses **reST-style docstrings** rendered with Sphinx, not the NumPy docstring style.
+This page previously pointed at the NumPy convention — that was wrong; the codebase has
+used reST throughout since long before this page was last updated. This convention is
+shared across Peter's Python toolboxes (RTB, MVTB, SMTB, bdsim); see the `rvc-ecosystem`
+repo's `AGENTS.md` (§5, Code Standards) for the canonical source.
 
 # Style Guide
 
 ## 1. Docstrings
 
+- reST style: `:param name:`, `:returns:` — not NumPy-style section headers
+  (`Parameters`/`Returns`/`Notes` underlined with dashes)
+- Every docstring has a one-line summary, followed by a `:param:`/`:returns:` block,
+  followed by extended description and notes
+- Where appropriate, a docstring ends with `:seealso:` cross-links as its last line
+- Docstring references to classes and methods use the `:meth:` and `:class:` roles,
+  not plain text or Markdown-style backticks
+- `:type:` / `:rtype:` are used **only** when shape information adds value beyond the
+  signature's type hint (e.g. `:type q: ndarray(6,n)`) — the type hint itself covers
+  everything else, so don't restate a plain type in `:type:`/`:rtype:` as a matter of
+  habit
+- Math docstrings use `r"""..."""` (a raw string) so LaTeX in `:math:` renders correctly
+- All public methods and functions are type-hinted, using modern syntax:
+  `X | Y`, `X | None`, `list[X]`, `dict[K, V]` — not `Union`, `Optional`, `List`, `Dict`
+  from `typing`
+
 ### Docstring Section Ordering
 
 ```python
-"""
-One line description
+r"""
+One line description.
 
-Longer paragraph description. Each section of the docstring should
-be seperated by a single line, except for rst directives (lines
-that start with ".. " which should be seperated by 2 blank lines
+Longer paragraph description. Each section of the docstring should be
+separated by a blank line.
 
-Note
-----
-An optional emphasised important single note
+:param name: description of the parameter
+:type name: ndarray(6,n)
+:param other: description of another parameter
+:return: description of the return value
 
-Attributes
-----------
-hermitian
-   If True, `a` is a ...
+.. note::
+    An optional emphasised important note.
 
-Raises
-------
-LinAlgError
-    If the SVD computation does not converge.
+.. warning::
+    An optional warning about a gotcha or unsafe usage.
 
-Returns
--------
-b
-    The pseudo-inverse of ...
+Extended discussion, background, or a worked mathematical explanation can go
+here, after the parameter/return block.
 
-Synopsis
---------
-Here is an extended description...
+Example::
 
-Examples
---------
-Example description
+    Prose describing what the example below shows.
 
 .. runblock:: pycon
 >>> import roboticstoolbox as rtb
@@ -53,181 +60,91 @@ Example description
 >>> Tep = panda.fkine([0, -0.3, 0, -2.2, 0, 2, 0.7854])
 >>> solver.solve(panda, Tep)
 
-Notes
------
-- Lower priority notes
-- The pseudo-inverse of a matrix A, ...
-- Another note 
-
-References
-----------
-.. [1] G. Strang, *Linear Algebra and Its Applications*, 2nd Ed., Orlando,
-       FL, Academic Press, Inc., 1980, pp. 139-142.
-
-See Also
---------
-scipy.linalg.pinv : Similar function in SciPy.
-
-.. versionchanged:: X.Y.Z
-    Description of change
-
+.. seealso:: :meth:`related_method`, :class:`RelatedClass`
 """
+```
+
+Real example, from `roboticstoolbox/robot/IK.py`'s `IK_NR` class:
+
+```python
+class IK_NR(IKSolver):
+    r"""
+    Newton-Raphson Numerical Inverse Kinematics Solver
+
+    A class which provides functionality to perform numerical inverse
+    kinematics (IK) using the Newton-Raphson method. See `step` method for
+    mathematical description.
+
+    .. note::
+
+        When using this class with redundant robots (>6 DoF), `pinv` must
+        be set to `True`
+
+    :param name: The name of the IK algorithm
+    :param ilimit: How many iterations are allowed within a search before
+        a new search is started
+    :param tol: Maximum allowed residual error E, where
+        :math:`E = \tfrac{1}{2} \vec{e}^\top \mat{W}_e \vec{e}` ...
+    """
 ```
 
 ### Class Docstrings
 
-Class docstrings should be immediately below the class declaration and `__init__` methods should **not** have a docstring. See example:
-
-```python
-class ExampleClass():
-    """
-    The summary line for a class docstring should fit on one line.
-
-    Parameters
-    ----------
-    param1
-        Description of `param1`.
-    param2
-        Description of `param2`. Multiple
-        lines are supported.
-    param3
-        Description of `param3`.
-
-    """
-
-    def __init__(self, param1, param2, param3):
-				"""
-        Not here, there should be NO docstring here
-        """
-				pass
-```
-
-### Setters and Properties
-
-```python
-@property
-def name(self):
-    """
-    Set/get image name
-
-    An image has a string-valued name that can be read and written.
-    The name is shown by the Image repr and when images are displayed
-    graphically.
-
-    Example
-    -------
-    Example description
-
-    .. runblock:: pycon
-    >>> from machinevisiontoolbox import Image
-    >>> img = Image.Read('flowers1.png')
-    >>> img.name[-70:]
-    >>> img.name = 'my image'
-    >>> img.name
-
-    Notes
-    -----
-    Images loaded from a file have their name initially set to
-    the full file pathname.
-    
-    See Also
-    --------
-    :meth:`Read`
-    """
-  return self._name
-
-@name.setter
-def name(self, name):
-    self._name = name
-```
-
-### References
-
-```python
-"""
-Use numbered references with the directive if you refer to the reference.
-Otherwise use a bullet point.
-
-References
-----------
-.. [1] G. Strang, *Linear Algebra and Its Applications*, 2nd Ed., Orlando,
-       FL, Academic Press, Inc., 1980, pp. 139-142.
-.. [2] G. Strang, *Linear Algebra and Its Applications*, 2nd Ed., Orlando,
-       FL, Academic Press, Inc., 1980, pp. 139-142.
-
-OR
-
-References
-----------
-- G. Strang, *Linear Algebra and Its Applications*, 2nd Ed., Orlando,
-  FL, Academic Press, Inc., 1980, pp. 139-142.
-- G. Strang, *Linear Algebra and Its Applications*, 2nd Ed., Orlando,
-  FL, Academic Press, Inc., 1980, pp. 139-142.
-
-"""
-```
+The class docstring documents the constructor's parameters (via `:param:`), and lives
+immediately below the class declaration. `__init__` itself does **not** get its own
+docstring — see `IK_NR` above: the docstring is on `class IK_NR(IKSolver):`, and
+`def __init__(self, name=..., ilimit=..., ...):` has none.
 
 ### Code Examples
 
-Code examples should start with `.. runblock:: pycon` and the the example proceeding on the next line WITHOUT a blank line or an indent
+Code examples that should actually execute (and show real, current output) use
+`.. runblock:: pycon`, with the example starting on the **next line, no blank line and
+no indent**:
 
-```python
-"""
-Examples
---------
-Example description
-
+```
 .. runblock:: pycon
 >>> import roboticstoolbox as rtb
 >>> panda = rtb.models.Panda().ets()
 >>> solver = rtb.IK_QP()
 >>> Tep = panda.fkine([0, -0.3, 0, -2.2, 0, 2, 0.7854])
 >>> solver.solve(panda, Tep)
-
-"""
 ```
+
+If the example would produce huge or non-deterministic output (hundreds of table rows,
+a randomly-seeded result, anything that opens a window or a network connection — e.g.
+Swift's browser-based visualizer), use a plain, static `.. code-block:: pycon` (or
+`.. code-block:: text` for output) instead, with hand-written representative output.
+Don't `runblock` something whose real captured output would be misleading or broken in
+the built HTML — see `docs/source/intro.rst`'s `catalog()` example and its Swift-plot
+example for both cases in practice.
 
 ## 2. Restructured Text for Built Docs
 
-### Class rst
+Class/module reference pages use plain `automodule`/`autoclass` directives — **not**
+`autosummary`/`:toctree: stubs`, which this page previously described but which isn't
+actually used anywhere in the current docs.
 
-A typical class level rst file will look like
+A page documenting a whole module (several related classes), e.g. `arm_superclass.rst`:
 
-```python
-ClassName - Short Description (Optional)
-----------------------------------------
-
-.. currentmodule:: roboticstoolbox.robot.IK
-
-.. autoclass:: ClassName
+```rst
+.. automodule:: roboticstoolbox.robot.Robot
+   :members:
+   :undoc-members:
    :show-inheritance:
-
-.. rubric:: Methods
-
-.. autosummary::
-   :toctree: stubs
-
-   ~ClassName.meth1
-   ~ClassName.meth2
-   ~ClassName.meth3
-
-.. rubric:: Private Methods (Optional)
-
-.. autosummary::
-   :toctree: stubs
-   
-   ~ClassName._pmeth1
-   ~ClassName._pmeth2
+   :inherited-members:
+   :special-members: __getitem__
 ```
 
-Note how there is no entry for `__init__` as that is documented with the `autoclass` directive.
+A page documenting a single class, e.g. `mobile-vehicle-bicycle.rst`:
 
-### Miscellaneous
+```rst
+.. autoclass:: roboticstoolbox.mobile.Bicycle
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :inherited-members:
+   :special-members: __init__
+```
 
-C**urrent Module**
-
-Use `.. currentmodule:: roboticstoolbox.robot.IK` to shorten future references within that module. With that directive I can now use `IK_NR` and/or `IK_NR.step` instead of `roboticstoolbox.robot.IK.IK_NR.step`. This will also shorten what is rendered.
-
-**The ~**
-
-Use a `~` to shorten a reference to the last section in what is rendered. For example `~IK.IK_NR.step` is rendered as `step` in the resulting HTML files.
+`:special-members:` is only needed to pull in a dunder method (like `__init__` or
+`__getitem__`) that Sphinx doesn't document by default.

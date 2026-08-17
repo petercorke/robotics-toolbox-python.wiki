@@ -19,111 +19,65 @@ where `T` is an `SE3` instance with multiple values, the pose of each link frame
 
 Inverse kinematics (IK) is the joint coordinates required to achieve a given end-effector pose.  The function is not unique, and there may be no solution.
 
-| Method      | MATLAB version | Type     | Joint limits | Description                        |
-| ----------  | -------------- | -------- | ------------ | ---------------------------------- |
-| `ikine_a`   | `ikine6s`      | analytic | no           | For specific DHRobots only |
-| `ikine_LM`  | `ikine`        | numeric  | no           | Levenberg-Marquadt with global search option |
-| `ikine_LMS` |                | numeric  | no           | Levenberg-Marquadt with Sugihara's tweak |
-| `ikine_min` | `ikunc`        | numeric  | no           | Uses SciPy.minimize, user cost function, stiffness |
-| `ikine_min(qlim=True)` | `ikcon`        | numeric  | yes          | Uses SciPy.minimize, user cost function, stiffness |
+RTB's numerical IK solvers are implemented as classes in `roboticstoolbox/robot/IK.py`
+(`IK_NR`, `IK_LM`, `IK_GN`, `IK_QP`), each with a `.solve(ets, Tep)` method. `Robot` and
+`ERobot` also expose a convenience method per solver, so you don't need to import and
+instantiate the class yourself for the common case:
 
+| Method      | Solver class | Type     | Joint limits | Description                        |
+| ----------  | ------------ | -------- | ------------ | ----------------------------------- |
+| `ikine_a`   | —            | analytic | no           | For specific `DHRobot`s only, see below |
+| `ikine_NR`  | `IK_NR`      | numeric  | yes          | Newton-Raphson |
+| `ikine_LM`  | `IK_LM`      | numeric  | yes          | Levenberg-Marquadt, with a choice of damping-matrix method (`chan`/`wampler`/`sugihara`) |
+| `ikine_GN`  | `IK_GN`      | numeric  | yes          | Gauss-Newton |
+| `ikine_QP`  | `IK_QP`      | numeric  | yes          | Quadratic-programming based (requires the `qp` optional dependency, `qpsolvers`/`quadprog`) |
 
-All methods take optional method-specific arguments and return a named tuple
+Equivalently, construct the solver class directly and reuse it across multiple calls:
 
+```python
+solver = rtb.IK_LM()
+sol = solver.solve(robot.ets(), Tep)
 ```
-sol = ikine_XX(T)
-```
 
-The elements of the tuple `sol` include at least:
+All methods return an `IKSolution` dataclass (`roboticstoolbox/robot/IK.py`):
 
-| Element      |  Type       | Description 
+| Attribute    |  Type       | Description
 | ------------ | ----------- | ----------------------------------------------|
-| `q`          | ndarray (n) | Joint coordinates for the solution, or `None` |
-| `success`    | bool        | `True` if a solution found                    |
-| `reason`     | str         | reason for failure                            |
-| `iterations` | int         | number of iterations                          |
-| `residual`   | float       | final value of cost function                  |
+| `q`          | ndarray(n)  | Joint coordinates for the solution — not valid unless `success` is `True` |
+| `success`    | bool        | `True` if a solution was found                |
+| `iterations` | int         | Number of iterations performed                |
+| `searches`   | int         | Number of searches performed (a search restarts from a fresh initial guess after `ilimit` iterations without convergence) |
+| `residual`   | float       | Final value of the cost function              |
+| `reason`     | str         | Reason for failure, if applicable              |
 
+`IKSolution` also supports tuple-unpacking (`q, success, iterations, searches, residual, reason = sol`)
+for backward compatibility with the older named-tuple return.
 
 ## Numerical solutions
 
-These IK solvers minimise a scalar measure of error between the current  and the desired end-effector pose.  The measure is the squared-norm of a 6-vector comprising:
+These IK solvers minimise a scalar measure of error between the current and the desired
+end-effector pose. The measure is the squared-norm of a 6-vector comprising:
 
 * translational error (a 3-vector)
 * the orientation error as an Euler vector (angle/axis form encoded as a 3-vector)
 
-The SciPy based mimimizers are slow because they use a scalar cost measure and must numerically compute a Jacobian in order to solve.
+Each solver supports joint-limit avoidance and a secondary manipulability-maximisation
+objective via the `kq`/`km` gain parameters — see the solver classes' docstrings
+(`IK_NR`, `IK_LM`, `IK_GN`, `IK_QP` in `roboticstoolbox/robot/IK.py`) for the full
+parameter list and the underlying maths.
 
-### Performance
-
-#### 6DOF robot
-```python
-puma = rtb.models.DH.Puma560()
-T = puma.fkine(puma.qn)
-sol = puma.ikine_XX(T)
-print("residual = ", np.linalg.norm(T - puma.fkine(sol.q)))
-```
-
-|        Operation        | Time (ms) |  Error   |
-| :---------------------- | :-------: | :------: |
-| `ikine_a`               |      0.35 | 2.23e-16 |
-| `ikine_LM`              |       7.8 | 8.79e-11 |
-| `ikine_LMS`             |       4.5 | 2.28e-06 |
-| `ikine_min(qlim=False)` |        45 | 1.29e-07 |
-| `ikine_min(qlim=True)`  |   1.6e+03 | 1.56e-07 |
-
-For `ikine_min` without joint limits we can request different optimization methods (the default is `SLSQP`) to be used
-
-|    Solver    | Time (μs) |  Error   |
-| :----------- | --------: | -------: |
-| `Nelder-Mead`  |   2.9e+02 |   0.0988 |
-| `Powell`       |   6.5e+02 | 3.53e-12 |
-| `CG`           |   2.9e+02 | 1.27e-07 |
-| `BFGS`         |   1.2e+02 | 1.28e-07 |
-| `L-BFGS-B`     |        64 |    1e-07 |
-| `TNC`          |   1.7e+02 |  0.00559 |
-| `SLSQP`        |        44 | 1.29e-07 |
-| `trust-constr` |   2.3e+02 | 1.45e-07 |
-
-
-The methods `Newton-CG`, `dogleg`, `trust-ncg`, `trust-exact`, `trust-krylov` all require a Jacobian matrix to be passed.
-
-For `ikine_min` **with** joint limits we can request different optimization methods (the default is `trust-constr`) to be used
-
-|     Solver     | Time (ms) |  Error   |
-| :------------: | :-------: | :------: |
-| `Powell`       |   6.5e+02 | 1.94e-12 |
-| `L-BFGS-B`     |        67 | 1.03e-07 |
-| `TNC`          |   1.7e+02 |     0.04 |
-| `SLSQP`        |        48 | 1.35e-07 |
-| `trust-constr` |   1.6e+03 | 1.56e-07 |
-
-Interesting attempting constrained optimisation using methods `Nelder-Mead`, `CG`, `BFGS` does not raise an error, they just silently ignore the constraints.  Once again, the methods `Newton-CG`, `dogleg`, `trust-ncg`, `trust-exact`, `trust-krylov` all require a Jacobian matrix to be passed.
-
-
-#### 7DOF robot
-
-```python
-puma = Panda()
-T = SE3(0.7, 0.2, 0.1) * SE3.OA([0, 1, 0], [0, 0, -1])
-sol = puma.ikine_XX(T)
-print("residual = ", np.linalg.norm(T - puma.fkine(sol.q)))
-```
-
-| Method      | Time (ms)      | Residual     |
-| ----------  | -------------: | -------: |
-| `ikine_LM`  |  9.1       | 1.5e-11 |
-| `ikine_LMS` |  11              | 3.6e-6  |
-| `ikine_min` |  75       | 4.5e-8 |
-| `ikine_min(qlim=True)` |  1600       | 1.6e-7 |
-
-
+There's no current relative-performance comparison across solvers/methods/joint-limit
+settings on this page — the one that used to be here measured the now-removed
+SciPy-`minimize`-based `ikine_min` solver (and hasn't been replaced with numbers for the
+current `IK_NR`/`IK_LM`/`IK_GN`/`IK_QP` classes). If you need real numbers, benchmark
+against your own robot/use case — the relative cost differences (e.g. `ikine_a` being
+much faster than any numerical solver when it's available) are still qualitatively true.
 
 ## Analytical solutions
 
 Only the `DH/Puma560` robot model has an analytic solution method `ikine_a(T, config)`.
 
-Such a method could be added to any other robot class, including any [custom class that you might write](https://github.com/petercorke/robotics-toolbox-python/tree/master/roboticstoolbox/models/DH).
+Such a method could be added to any other robot class, including any [custom class that you might write](https://github.com/petercorke/robotics-toolbox-python/tree/main/src/roboticstoolbox/models/DH).
 
 For the class of robots that have 6 joints and a spherical wrist, the Toolbox provides additional support. First define a method in your class
 
