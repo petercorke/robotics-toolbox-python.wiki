@@ -1,13 +1,14 @@
-
 # Style
 
 [PEP 8](https://www.python.org/dev/peps/pep-0008/) rules
 
 We aspire to the [Zen of Python](https://www.python.org/dev/peps/pep-0020)
 
+Enforced/auto-formatted via [ruff](https://docs.astral.sh/ruff/) (`[tool.ruff]` in `pyproject.toml`), line length 88.
+
 # docstrings
 
-see [detailed doc string conventions here](https://github.com/petercorke/robotics-toolbox-python/wiki/Documentation-convention)
+see [detailed doc string conventions here](https://github.com/petercorke/robotics-toolbox-python/wiki/Documentation-Style-Guide)
 
 # Package imports
 
@@ -37,7 +38,9 @@ We use [pytest](https://docs.pytest.org/en/stable)
 
 We use [codecov](https://codecov.io) to analyse and display unit test coverage, we aim for over 90% coverage.
 
-We use [LGTM](https://lgtm.com) to analyse and display code quality, we aim for an A rating.
+LGTM.com, previously used for static code-quality grading, shut down in December 2022 —
+RTB currently has no replacement quality-grade tool wired in (some sibling toolboxes use
+[Codacy](https://www.codacy.com) for this; it isn't set up on RTB).
 
 # Coding patterns
 

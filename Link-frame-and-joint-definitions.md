@@ -8,21 +8,21 @@ Every link in the model has:
 
 This is shown diagrammatically below
 
-![link frames](https://github.com/petercorke/robotics-toolbox-python/blob/master/docs/figs/link-frames.svg)
+![link frames](https://github.com/petercorke/robotics-toolbox-python/blob/main/docs/figs/link-frames.svg)
 
 where everything in red is a property (attribute) of link k, and everything in blue is a property of its parent link.
 
-We borrow Featherstone's notation where the function <img src="https://render.githubusercontent.com/render/math?math=\lambda(k)"> is the parent of link *k*.
+We borrow Featherstone's notation where the function $\lambda(k)$ is the parent of link *k*.
 
 A robot joint connects two links. It connects coordinate frames on each side of the joint: the parent-side one expressed in the parent link's coordinate frame, and the child-side one is the child link's link coordinate frame. 
 
-<img src="https://render.githubusercontent.com/render/math?math={}^{k-1} \mathbf{T}_j"> is a constant transform, with respect to the parent frame, that describes the location of the parent-side of the joint.  It is a property of the child link, since the parent link may have multiple children.
+${}^{k-1} \mathbf{T}_j$ is a constant transform, with respect to the parent frame, that describes the location of the parent-side of the joint.  It is a property of the child link, since the parent link may have multiple children.
 
-Frame <img src="https://render.githubusercontent.com/render/math?math=\{L_{k}\}"> can be expressed with respect to frame <img src="https://render.githubusercontent.com/render/math?math=\{L_{k-1}\}"> using an elementary-transform sequence (ETS).  It comprises zero or more constant transforms and only one variable transform. It is parsed and processed at `ELink` construction time and is accessed via attributes:
+Frame $\{L_{k}\}$ can be expressed with respect to frame $\{L_{k-1}\}$ using an elementary-transform sequence (ETS).  It comprises zero or more constant transforms and only one variable transform. It is parsed and processed at `ELink` construction time and is accessed via attributes:
 
-* `v` is a variable elementary transform representing the joint.   `v.eval(q)` is an `SE3` object representing the joint transform <img src="https://render.githubusercontent.com/render/math?math=\mathbf{Q}_j(q)">.
-* `Ts` is an `SE3` object, possibly identity, from precomputing the constant part of the ETS <img src="https://render.githubusercontent.com/render/math?math={}^{k-1} \mathbf{T}_j">
-* `A(q)` is an `SE3` object representing <img src="https://render.githubusercontent.com/render/math?math={}^{k-1} \mathbf{T}_j \mathbf{Q}_j(q)">
+* `v` is a variable elementary transform representing the joint.   `v.eval(q)` is an `SE3` object representing the joint transform $\mathbf{Q}_j(q)$.
+* `Ts` is an `SE3` object, possibly identity, from precomputing the constant part of the ETS ${}^{k-1} \mathbf{T}_j$
+* `A(q)` is an `SE3` object representing ${}^{k-1} \mathbf{T}_j \mathbf{Q}_j(q)$
 
 ## Comparison with Featherstone's notation
 

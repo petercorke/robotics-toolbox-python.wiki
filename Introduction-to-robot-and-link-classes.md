@@ -68,11 +68,11 @@ symbolic expressions.
 
 Kinematics
 
-| Method  | Purpose            |
-|---------|--------------------|
-| `IK_xx` | inverse kinematics |
+| Method                              | Purpose            |
+|-------------------------------------|--------------------|
+| `ikine_a`, `ikine_NR`, `ikine_LM`, `ikine_GN`, `ikine_QP` | inverse kinematics — convenience wrappers around the `IK_NR`/`IK_LM`/`IK_GN`/`IK_QP` solver classes in `robot/IK.py` (`ikine_a` is analytic, DH-model-specific, see [Kinematics](Kinematics)) |
 
-NOTE: inverse kinematics uses the `fkine` and `jacob0` methods  
+NOTE: numerical inverse kinematics uses the `fkine` and `jacob0` methods  
 of the subclass
 
 Dynamics

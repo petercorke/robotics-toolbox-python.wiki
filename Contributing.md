@@ -5,7 +5,7 @@ Contributions are welcome, and there is lots to do.
 A contribution is ideally
 
 - submitted as a pull request, which means it can be tested by the build system before it is merged, and adheres to the [coding conventions](https://github.com/petercorke/robotics-toolbox-python/wiki/Coding-conventions)
-- well documented, using Sphinx + ReStructured Text and adheres to the [documentation conventions](https://github.com/petercorke/robotics-toolbox-python/wiki/Documentation-convention)
+- well documented, using Sphinx + ReStructured Text and adheres to the [documentation style guide](https://github.com/petercorke/robotics-toolbox-python/wiki/Documentation-Style-Guide)
 - tested before submission, and has unit tests for the new functionality
 
 If you want to contribute, and you're thinking about a big chunk of work, post an issue with new feature tag, and we can discuss the approach before you invest too much time.
@@ -16,7 +16,6 @@ If you want to contribute, and you're thinking about a big chunk of work, post a
 
 - Documentation proof reading and fixups
 - Rationalize the examples folder
-- Add Python typing throughout
 - Benchmarking and performance optimisation
 
 ## Kinematics
@@ -44,11 +43,11 @@ If you want to contribute, and you're thinking about a big chunk of work, post a
 
 ## Backends
 
-- Backends for CoppeliaSim, ROS, Dynamixels
+- Backends for CoppeliaSim (ROS and Dynamixel backends already exist, see [Backends](https://github.com/petercorke/robotics-toolbox-python/wiki/Backends))
 
 ## Mobile robotics
 
-- Mobile robotics functions are on branch Kristian-dev-updated, and are modelled on the MATLAB version but have no test code or documentation
-
-
-
+Mobile robotics support (`roboticstoolbox.mobile`: vehicle models, planners, EKF/particle-filter
+localization, SLAM) has landed on `main`, with tests (`tests/test_mobile.py`,
+`tests/test_mobile_planner.py`) and Sphinx docs. If you're looking for something to
+contribute here, check open issues rather than assuming it's greenfield work.
