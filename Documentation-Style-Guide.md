@@ -1,10 +1,8 @@
 # Documentation Style Guide
 
 RTB uses **reST-style docstrings** rendered with Sphinx, not the NumPy docstring style.
-This page previously pointed at the NumPy convention — that was wrong; the codebase has
-used reST throughout since long before this page was last updated. This convention is
-shared across Peter's Python toolboxes (RTB, MVTB, SMTB, bdsim); see the `rvc-ecosystem`
-repo's `AGENTS.md` (§5, Code Standards) for the canonical source.
+This convention is shared across Peter's Python toolboxes (RTB, MVTB, SMTB, bdsim); see
+the `rvc-ecosystem` repo's `AGENTS.md` (§5, Code Standards) for the canonical source.
 
 # Style Guide
 
@@ -120,9 +118,7 @@ example for both cases in practice.
 
 ## 2. Restructured Text for Built Docs
 
-Class/module reference pages use plain `automodule`/`autoclass` directives — **not**
-`autosummary`/`:toctree: stubs`, which this page previously described but which isn't
-actually used anywhere in the current docs.
+Class/module reference pages use plain `automodule`/`autoclass` directives.
 
 A page documenting a whole module (several related classes), e.g. `arm_superclass.rst`:
 
