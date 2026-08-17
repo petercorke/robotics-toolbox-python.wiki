@@ -1,5 +1,1 @@
-The MATLAB version of the Toolbox had some support for Simulink, with the `roblocks` block library.  Python has no Simulink!
-
-[bdsim](https://github.com/petercorke/bdsim) is a Python-based block-diagram simulation tool which can examples from the Robotics, Vision & Control 2nd edition, and the new 3rd edition.
-
-
+The Robotics Toolbox for MATLAB had support for Simulink with a palette of blocks (`roblocks`) for kinematics, dynamics and graphics.  In the Python world there is no equivalent functionality however the [bdsim package](https://github.com/petercorke/bdsim) provides an equivalent block diagram modelling approach, but using a programmatic rather than graphical, approach to diagram creation.
