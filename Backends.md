@@ -39,13 +39,9 @@ See `docs/source/intro.rst` for a worked Panda example and a rendered screenshot
 
 `pip install roboticstoolbox-python[swift]`, or follow the instructions on the [Swift home page](https://github.com/jhavl/swift) to install the bleeding-edge version from GitHub.
 
-## ROS
-
-There's a ROS `Connector` backend (`roboticstoolbox/backends/ROS/ROS.py`) — see the separate [ROS](ROS) wiki page (self-labeled work-in-progress).
-
 ## CoppeliaSim (nee VREP)
 
-[CoppeliaSim](https://www.coppeliarobotics.com) is a mature and capable cross-platform robot simulation environment with a free licence to use for education. There is currently no `Connector` backend for it in `roboticstoolbox/backends/` — this remains a documented gap/TODO, not a hidden feature; if you need it, you'd be writing it from scratch against the `Connector` API below.
+[CoppeliaSim](https://www.coppeliarobotics.com) is a mature and capable cross-platform robot simulation environment with a free licence to use for education. There is currently no `Connector` backend for it in `roboticstoolbox/backends/` — see [issue #675](https://github.com/petercorke/robotics-toolbox-python/issues/675) if you'd like to write one against the `Connector` API below.
 
 # Using the backend
 
@@ -96,7 +92,6 @@ The backend supports a simple API defined in `backends/Connector.py`
 
 # TODO
 
-* tidy up objects that can be added,  they should have a common superclass with abstract methods that addables must have
-* teach panel, this is still an underscore function.
-* `getframe` method, to return a PIL image for the current frame — not currently implemented on `Connector` at all (removed from this page's API list above, it doesn't exist yet). Would need a unified approach across backends if added.
-* CoppeliaSim backend — still just a placeholder, see above.
+Backend API cleanup ideas (common superclass for addable objects, promoting `teach` out of
+underscore-function status, a cross-backend `getframe()`) are tracked in
+[issue #676](https://github.com/petercorke/robotics-toolbox-python/issues/676) rather than here.

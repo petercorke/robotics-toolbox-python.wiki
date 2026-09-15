@@ -16,11 +16,11 @@ At the top of each file we import packages in the following order
 
 - Standard Python packages
 - NumPy: `import numpy as np`
-- SciPy: `import script as sp`
+- SciPy: `import scipy as sp`
 - Matplotlib
   - `import matplotlib as mpl`
-  - `import matplotlib.pyplot as ppt`
-  - `import mpl_toolkits.mplot3d` as mpl3d`
+  - `import matplotlib.pyplot as plt`
+  - `import mpl_toolkits.mplot3d as mpl3d`
 - Spatial Math Toolbox
   - `import spatialmath as sm`
   - `from spatialmath import base`

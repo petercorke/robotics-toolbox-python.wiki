@@ -5,9 +5,9 @@ platform portability, fast browser-based 3D graphics, quality documentation, fas
 shareable and web-browseable notebooks all powered by GitHub and the open-source community.
 The new Toolbox provides well-known functionality for spatial mathematics (homogeneous transformations, quaternions, triple
 angles and twists), trajectories, kinematics (zeroth and first order) kinematics, dynamics and a rich assortment of robot models.
-In addition, we've taken the opportunity to new capabilities such as branched mechanisms, collision checking, URDF import, and interfaces to 
-CopelliaSim, ROS and Dynamixel servomotors.
-With familiar simple but powerful functions and the clarity of Python syntax but without the complexity of ROS, our goal is that
+In addition, we've taken the opportunity to add new capabilities such as branched mechanisms, collision checking, URDF import, and an
+interface to Dynamixel servomotors.
+With familiar simple but powerful functions and the clarity of Python syntax, our goal is that
 users from beginner to advanced will find this a powerful open-source toolset for robotics education and research.
 
 ## History
@@ -33,8 +33,11 @@ The design goals of this (2020) version can be summarised as:
   * Utilize WebGL and Javascript graphics technologies
   * Documentation in ReStructured Text using Sphinx and delivered by GitHub pages.
   * Hosted on GitHub with continuous integration via GitHub actions
-  * Work with ROS but not be dependent on ROS
   * High code-quality metrics for code coverage and LGTM automated code review and security analysis
   * As few dependencies as possible
   * Modular approach to interfacing to different graphics libraries, simulators and physical robots.
   * Support Python notebooks which allows publication of static notebooks (for example via GitHub) and interactive online notebooks (MyBinder.org).
+
+These were the goals as set out in 2020; some have since moved on. For the current picture: the
+minimum supported Python is now 3.10 (see `pyproject.toml`), and LGTM.com shut down in December
+2022 with no replacement quality-grade tool wired in (see [Coding conventions](Coding-conventions)).

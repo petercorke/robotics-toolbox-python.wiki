@@ -10,6 +10,7 @@
 - [What about Simulink?](What-about-Simulink)
 - [How to contribute](Contributing)
 - [Contributors](Contributors)
+- [Coding conventions](Coding-conventions)
 ## Robot arms
 - [Models](Models)
 - [Backends](Backends)
@@ -18,18 +19,9 @@
 - [Trajectories](Trajectories)
 - [Rigid body tree definitions](Link-frame-and-joint-definitions)
 - [Grippers](Grippers)
-- [ROS](ROS)
 - [RTB data package](The-data-package)
 
-## Development (current)
-
-- [Scene graphs](Scene-graphs)
-- [Coding conventions](Coding-conventions)
-
-
 ## OLD
-
-
 
 ### Early design ideas
 
@@ -38,3 +30,7 @@
 - [Variable number of return arguments](Variable-number-of-return-arguments)
 - [Examples](Examples)
 - [Robot models](Robot-models)
+
+### Superseded by Swift/SpatialGeometry
+
+- [Scene graphs](Scene-graphs)

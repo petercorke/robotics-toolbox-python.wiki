@@ -12,38 +12,17 @@ If you want to contribute, and you're thinking about a big chunk of work, post a
 
 # What needs doing
 
-## Housekeeping
-
-- Documentation proof reading and fixups
-- Rationalize the examples folder
-- Benchmarking and performance optimisation
-
-## Kinematics
-- Robust/global search IK
-- Symbolic IK solutions, perhaps
-  - interface to OpenRAVEs IK generation toolset
-  - interface/integrate with [SYMORO](https://github.com/symoro/symoro), written in Python 2
-- Improve URDF/xacro subsystem to give good reports of parse errors, with line numbers
-- Additional DH convention models, there are lots from the MATLAB version that haven't been ported across
-- DHFactor
-
-
-## Dynamics
-
-- Symbolic simplification/factorization of rigid-body dynamics
-- Use Featherstone's ABA to compute forward dynamics
-- Integrate with PyBullet, i.e. map the `ERobot` class to a form that allows us to exploit PyBullet goodness
-- Floating base dynamics
-- Dynamics of closed kinematic loops- Integration of dynamics with some control design/dynamic simulation framework
-- Integration with capability like the compliant joint toolbox
-
-## Trajectory generators
-
-- More trajectory generators, perhaps multiple point to point
-
-## Backends
-
-- Backends for CoppeliaSim (ROS and Dynamixel backends already exist, see [Backends](https://github.com/petercorke/robotics-toolbox-python/wiki/Backends))
+Open, unscoped feature/enhancement ideas are tracked as GitHub issues rather than listed here,
+so they can be picked up, discussed and closed individually rather than going stale on a wiki
+page. See issues labeled
+[`enhancement`](https://github.com/petercorke/robotics-toolbox-python/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) —
+in particular the clustered wishlists for
+[kinematics](https://github.com/petercorke/robotics-toolbox-python/issues/673),
+[dynamics](https://github.com/petercorke/robotics-toolbox-python/issues/674),
+a [CoppeliaSim backend](https://github.com/petercorke/robotics-toolbox-python/issues/675),
+[backend API polish](https://github.com/petercorke/robotics-toolbox-python/issues/676), and
+[misc housekeeping](https://github.com/petercorke/robotics-toolbox-python/issues/677)
+(Dynamixel backend already exists, see [Backends](https://github.com/petercorke/robotics-toolbox-python/wiki/Backends)).
 
 ## Mobile robotics
 

@@ -1,3 +1,11 @@
+**Superseded (2022 design discussion, kept for history).** This page proposed RTB build its own
+scene-graph layer instead of relying on Swift. That's not the direction taken: scene-graph and
+visualization duties now live in [SpatialGeometry](https://github.com/jhavl/spatialgeometry) and
+[Swift](https://github.com/jhavl/swift). Kept below as a historical record of the thinking, not
+as a live plan.
+
+---
+
 Some thoughts regarding more formal scene graphs as part of RTB, rather than Swift.
 
 # A motivating scenario

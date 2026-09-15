@@ -123,24 +123,16 @@ Numerical inverse kinematics use the `fkine` method so joint offsets are taken i
 
 # Robots with multiple end effectors
 
-This is just speculation so far...
+For a branched robot (or one with a [gripper](Grippers) attached as a named end effector),
+`fkine` and the `ikine_*` solvers accept `end`/`start` keyword arguments to select which branch
+to compute:
 
-```
-T = robot.fkine(q, link)
-```
-
-where `link` is either a reference to a Link subclass object, or the name of the link.
-
-```
-q = robot.ikine_XX(T, link)
+```python
+T = robot.fkine(q, end=link, start=None)
 ```
 
-where `link` is either a reference to a Link subclass object, or the name of the link.
-
-Ideally we would be able to express other constraints by passing in a callable
-
-```
-q = robot.ikine_XX(T, lambda q: 0.1 * q[2]**2)
-```
-
-which adds a cost for elbow bend, for example.
+where `link` is a `Link`/`Gripper` object, or its name as a string. `q` in this case is
+*compact*: only the joint values for that one branch, ordered from `start` to `end` — not the
+whole robot's `q`. See the `fkine` docstring in `roboticstoolbox/robot/RobotKinematics.py` for
+the full parameter semantics, and `ikine_NR`/`ikine_LM`/`ikine_GN`/`ikine_QP` above, which take
+the same `end`/`start` arguments.
