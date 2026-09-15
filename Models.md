@@ -31,6 +31,10 @@ model from `robot_descriptions` rather than a local file. Run `catalog()` (or
 `catalog(mtype="URDF")`) to see the full list of names it recognises, alongside the models
 that ship with the Toolbox directly.
 
+A single robot can have more than one model, loaded from different sources with different
+tradeoffs — see [Panda models](Panda-models) for a worked example (bundled vs.
+`robot_descriptions`, and why the toolbox doesn't just pick one).
+
 # Creating a new model
 
 Follow the instructions in the README file in each of the folders.

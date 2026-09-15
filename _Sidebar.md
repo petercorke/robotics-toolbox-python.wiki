@@ -13,6 +13,7 @@
 - [Coding conventions](Coding-conventions)
 ## Robot arms
 - [Models](Models)
+- [Panda models](Panda-models)
 - [Backends](Backends)
 - [Kinematics](Kinematics)
 - [Dynamics](Dynamics)
