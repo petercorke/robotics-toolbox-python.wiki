@@ -1,9 +1,10 @@
-RTB ships three Franka-Emika Panda-related URDF models — `Panda`, `Frankie`, `FrankieOmni` — and they don't all load the same underlying URDF data. This page explains why, and what tradeoffs that implies.
+RTB ships four Franka-Emika Panda-related models — DH-based `DH.Panda`, and the URDF-based `Panda`, `Frankie`, `FrankieOmni` — and they don't all load the same underlying data. This page explains why, and what tradeoffs that implies.
 
 ## The short version
 
 | Model | Source | Inertial data | Collision geometry |
 | ----- | ------ | -------------- | ------------------- |
+| `DH.Panda()` | hand-coded DH parameters; `m`/`r`/`I` ported from MATLAB RTB's `mdl_panda.m` ([PR #294](https://github.com/petercorke/robotics-toolbox-python/pull/294)) | real (see [caveat below](#the-dh-models-own-history)) | none — DH models carry no collision primitives at all |
 | `Panda()` (default) | bundled `qut_frankie_description` xacro | **none** — every link is massless | hand-built capsule approximation |
 | `Panda(use_robot_descriptions=True)` | [robot_descriptions](https://github.com/robot-descriptions/robot_descriptions.py) | real (0.63–4.97 kg per arm link) | plain meshes |
 | `Frankie()` | `robot_descriptions` | real | plain meshes |
@@ -27,6 +28,8 @@ This isn't the first time a "Panda has no inertial data" report has come up — 
 
 **That fix doesn't transfer to the URDF models, and porting it directly would be a real mistake, not just redundant work.** DH inertial parameters (`r`, the CoM offset, and `I`, the inertia tensor) are expressed relative to the *DH link frame*, a convention with its own specific axis placement rules — not the same frame a URDF joint uses. Copying DH-frame numbers into a URDF link without also transforming them through the frame difference would produce plausible-looking numbers that are dynamically wrong, silently — exactly the class of bug this whole investigation started by chasing down (see [#636](https://github.com/petercorke/robotics-toolbox-python/issues/636)/[#684](https://github.com/petercorke/robotics-toolbox-python/pull/684)). If you need real inertial data on a URDF Panda, get it from a source that's already self-consistent in the URDF's own frame convention — `robot_descriptions`, not `DH.Panda.py`.
 
+That same doubt applies reflexively to `DH.Panda()` itself, though: PR #294's own description calls it "just a quick transfer," with no stated check that MATLAB RTB's DH link frame for each Panda joint lines up with Python RTB's for the same `a`/`d`/`alpha`/`mdh` values. [Issue #688](https://github.com/petercorke/robotics-toolbox-python/issues/688) tracks actually verifying this — cross-checked against `Frankie()`'s independently-sourced data, gravity torque matches at every configuration tried and the full inertia matrix `M(q)` matches to within ~1%, which is reassuring but not exhaustive (no Coriolis-term-specific check, no third independent reference yet). See that issue for the numbers.
+
 ## The collision-performance tradeoff, measured
 
 Why not just always use `robot_descriptions` and be done with it? Measured directly, same obstacle, same robot pose, same machine:
@@ -41,5 +44,6 @@ For a control loop budgeting a few milliseconds per step, that difference is the
 - `FrankieOmni()` doesn't have an equivalent option. It builds its link list by hand (`URDF_read()` twice, then manual parent-splicing) rather than going through `URDFRobot`'s own loader, so adding a toggle there means threading the choice through that manual assembly rather than a single constructor kwarg.
 - The ideal fix — real inertial data *and* the fast capsule collision geometry, for every model — needs a hybrid: load `robot_descriptions` for kinematics/mass/inertia, then graft the bundled xacro's capsule shapes onto the same links by name afterward. Not yet implemented.
 - `dual_panda_example.urdf.xacro`, also in the bundled `qut_frankie_description` package, is unreferenced by anything in `src/` — dead content, noted but not cleaned up.
+- `DH.Panda()`'s own inertial data hasn't been exhaustively verified — see [#688](https://github.com/petercorke/robotics-toolbox-python/issues/688).
 
-Tracked in [issue #686](https://github.com/petercorke/robotics-toolbox-python/issues/686).
+Tracked in [issue #686](https://github.com/petercorke/robotics-toolbox-python/issues/686) (this page) and [#688](https://github.com/petercorke/robotics-toolbox-python/issues/688) (DH.Panda() verification).
