@@ -22,6 +22,11 @@
 - [Grippers](Grippers)
 - [RTB data package](The-data-package)
 
+## Research
+
+- [Reactive control](Reactive-control)
+- [Inverse kinematics](Inverse-kinematics)
+
 ## OLD
 
 ### Early design ideas
