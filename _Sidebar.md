@@ -27,6 +27,11 @@
 - [Reactive control](Reactive-control)
 - [Inverse kinematics](Inverse-kinematics)
 
+## Benchmarks
+
+- [IK solver speed](Benchmark-IK)
+- [RNE speed](Benchmark-RNE)
+
 ## OLD
 
 ### Early design ideas
