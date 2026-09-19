@@ -22,15 +22,15 @@
 - [Grippers](Grippers)
 - [RTB data package](The-data-package)
 
-## Research
-
-- [Reactive control](Reactive-control)
-- [Inverse kinematics](Inverse-kinematics)
-
 ## Benchmarks
 
 - [IK solver speed](Benchmark-IK)
 - [RNE speed](Benchmark-RNE)
+
+## Research
+
+- [Reactive control](Reactive-control)
+- [Inverse kinematics](Inverse-kinematics)
 
 ## OLD
 
