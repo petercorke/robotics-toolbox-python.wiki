@@ -18,13 +18,30 @@ This backend displays the robot as a _noodle_ using matplotlib graphics.  matplo
 ![Puma robot animation](https://github.com/petercorke/robotics-toolbox-python/raw/main/docs/figs/puma_sitting.gif)
 
 Options exist to:
- * attach a velocity or force ellipsoid, 
+ * attach a velocity or force ellipsoid,
  * display link frames and joint axes,
- * save the animation to a file as an animated GIF
+ * save the animation to a file as an animated GIF,
+ * start with a flat view of a plane, `view="xy"`, `"xz"` or `"yz"` (the view can still be rotated), also for `teach`,
+ * draw in a given color, `color="red"`.
+
+Planar (2D) robots and mobile robots use a sibling backend, `pyplot2`.
+
+### Several robots, or several poses
+
+`plot` returns the scene.  Pass it back as `env` to add another robot, or the same robot in another pose, to the same axes instead of making a new figure.  Each drawing holds the pose it was given, so only the one you move moves.
+
+```
+>>> env = p560.plot(p560.qr, color="gray", block=False)
+>>> p560.plot(p560.qn, env=env, color="red", name=False, block=False)
+```
+
+Or add to a scene directly and keep the handle: `handle = env.add(p560, q=q)`, then `handle.q = q2` moves only that drawing.  To draw into an existing matplotlib 3D axes use `ax=`.
+
+In a notebook PyPlot picks a widget or inline frames from the `%matplotlib` setting; see [[Working with Jupyter]].
 
 ## Swift
 
-Swift displays in a web browser tab using [three.js](https://threejs.org).  At the moment it only works with models defined using URDF and can use STL or Collada meshes.
+Swift displays in a web browser using [three.js](https://threejs.org), and is the default for a `Robot` (a `DHRobot` defaults to PyPlot).  It needs a model with geometry, such as those defined using URDF, and can use STL or Collada meshes.  In a notebook it is shown in a frame of the cell (`notebook=True`), outside one in a browser window (`notebook=False`, or name a `browser=`).
 
 ```
 >>> import roboticstoolbox as rtb
