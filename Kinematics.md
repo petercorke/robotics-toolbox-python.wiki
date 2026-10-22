@@ -26,7 +26,8 @@ instantiate the class yourself for the common case:
 
 | Method      | Solver class | Type     | Joint limits | Description                        |
 | ----------  | ------------ | -------- | ------------ | ----------------------------------- |
-| `ikine_a`   | —            | analytic | no           | For specific `DHRobot`s only, see below |
+| `ikine_analytic` | `AnalyticIK` | analytic | yes (rejects solutions outside) | Any six-joint `DHRobot` with revolute joints, see below. Needs `[ik]` extra |
+| `ikine_a`   | —            | analytic | no           | For specific `DHRobot`s only (the Puma 560), see below |
 | `ikine_NR`  | `IK_NR`      | numeric  | yes          | Newton-Raphson |
 | `ikine_LM`  | `IK_LM`      | numeric  | yes          | Levenberg-Marquadt, with a choice of damping-matrix method (`chan`/`wampler`/`sugihara`) |
 | `ikine_GN`  | `IK_GN`      | numeric  | yes          | Gauss-Newton |
@@ -73,11 +74,22 @@ current `IK_NR`/`IK_LM`/`IK_GN`/`IK_QP` classes). If you need real numbers, benc
 against your own robot/use case — the relative cost differences (e.g. `ikine_a` being
 much faster than any numerical solver when it's available) are still qualitatively true.
 
+## Fast C++ solvers, `ik_XX`
+
+`ETS` also has `ik_NR`, `ik_LM` and `ik_GN`, the same algorithms written in C++.  They are much faster, but they have limits: they need the compiled extension, so they are **not available in the browser** (JupyterLite, Pyodide), and they cannot be used for a sequence that has SymPy parameters or a joint with an offset (see below).  They raise an error that says so.  The `ikine_XX` methods are Python, have no such limits, and are the ones to use in those cases.
+
 ## Analytical solutions
 
-Only the `DH/Puma560` robot model has an analytic solution method `ikine_a(T, config)`.
+`robot.ikine_analytic(T)` solves a six-joint `DHRobot` in closed form, with no starting guess and with all the solutions found, returning the one nearest `q0`.  The equations are derived symbolically the first time for each robot and then kept.
 
-Such a method could be added to any other robot class, including any [custom class that you might write](https://github.com/petercorke/robotics-toolbox-python/tree/main/src/roboticstoolbox/models/DH).
+* An arm with a spherical wrist, or with three parallel axes, has a closed-form solution.
+* Any other six-axis arm with revolute joints (a Kinova Jaco, say) is solved by the method of Raghavan and Roth, which gives up to 16 solutions.
+
+It needs SymPy: `pip install roboticstoolbox-python[ik]` (which adds `python-flint` to make the derivation much faster).  Solutions that violate the joint limits are rejected unless `joint_limits=False`.  `robot.analytic_ik()` returns the solver itself, which can also write the solution out as source code.  The notebook [ik-symbolic](https://github.com/petercorke/robotics-toolbox-python/blob/main/docs/notebooks/ik-symbolic.ipynb) is a worked example.
+
+### A hand-written solution for a spherical-wrist arm
+
+The older route is still there.  The `DH/Puma560` model has an analytic solution method `ikine_a(T, config)`, and one can be added to any other robot class, including any [custom class that you might write](https://github.com/petercorke/robotics-toolbox-python/tree/main/src/roboticstoolbox/models/DH).
 
 For the class of robots that have 6 joints and a spherical wrist, the Toolbox provides additional support. First define a method in your class
 
@@ -89,7 +101,7 @@ def ikine_a(self, T, config):
 where:
 
 * `ikine_6s` is a method of the `DHRobot` class
-* `func` is a local function `func(robot, T, config)` that solves for the first three joints, given `T` which is the pose of the wrist centre with respect to the base.  
+* `func` is a local function `func(robot, T, config)` that solves for the first three joints, given `T` which is the pose of the wrist centre with respect to the base.
 * `config` is a pose configuration string.  For example, the Puma robot defines this as
 
 | Letter |  Meaning  |
@@ -120,6 +132,20 @@ Jacobian calculation use the `A` method so joint offsets are taken into consider
 
 Numerical inverse kinematics use the `fkine` method so joint offsets are taken into consideration. Analytical inverse kinematics explicitly **subtract** the offset in the `ikine_6s` method.
 
+
+## Joint offsets in an ETS
+
+An `ET` that is a joint can also carry an offset, so that the angle (or displacement) is `q + offset`, or `-q + offset` if the joint is flipped.  Merging a joint with an adjacent constant of the same kind, `Rz(0.5) * Rz(q)`, gives `Rz(q + 0.5)`.  `fkine` and the Jacobian handle it; the C++ `ik_XX` solvers do not (see above).
+
+# Editing an ETS
+
+An `ETS` can be rearranged without changing the robot it describes.  Each of these has a form that returns a new `ETS` (`merged`, `swapped`, `replaced`) and one that changes it in place.
+
+* `merge(i)` combines term `i` with the next, if they are the same kind on the same axis: `Rx(a) * Rx(b)` becomes `Rx(a + b)`.  A term that comes to exactly zero (for SymPy, a whole number of turns of a rotation) is removed.
+* `swap(i)` exchanges two adjacent terms when they commute.  It also moves a term across a constant quarter or half turn, changing the other term to suit.
+* `replace(i, axis)` re-expresses a term on another axis using a quarter turn, for example `Rx(q)` as `Ry(pi/2) * Rz(q) * Ry(-pi/2)`.
+
+These are the building blocks for converting an ETS to DH parameters.
 
 # Robots with multiple end effectors
 
