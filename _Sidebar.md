@@ -34,14 +34,6 @@
 
 ## OLD
 
-### Early design ideas
-
-- [Documentation format](Documentation-format)
-- [Argument handling](Argument-handling)
-- [Variable number of return arguments](Variable-number-of-return-arguments)
-- [Examples](Examples)
-- [Robot models](Robot-models)
-
 ### Superseded by Swift/SpatialGeometry
 
 - [Scene graphs](Scene-graphs)

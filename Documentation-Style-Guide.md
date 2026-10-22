@@ -181,3 +181,13 @@ A page documenting a single class, e.g. `mobile-vehicle-bicycle.rst`:
 
 `:special-members:` is only needed to pull in a dunder method (like `__init__` or
 `__getitem__`) that Sphinx doesn't document by default.
+
+## Arguments and results
+
+These decisions were first written down in 2020, when the toolbox was being moved from MATLAB, and are what the code does now.
+
+* **Optional arguments are Python keyword arguments**, `Link(d=0.1, alpha=pi/2)`, not the MATLAB keyword-value pairs (`'d', 0.1`) or string options (`'deg'`). There is no compatibility layer for MATLAB-style arguments.
+* **A function that returns several things returns one object with named attributes**, not a tuple to be unpacked by position and not a count of requested outputs as in MATLAB's `nargout`. `jtraj` returns a `Trajectory` with `.q`, `.qd` and `.qdd`, and the inverse kinematics return an `IKSolution` with `.q`, `.success` and so on, so `jtraj(q0, q1).q` reads well. The older `namedtuple` form is still seen in places.
+* **Robot models** are one class per robot under `roboticstoolbox/models/` (`DH`, `ETS`, `URDF`), each providing its named configurations such as `qz` and `qr`, see [Models](Models).
+* **Examples** are standalone scripts and notebooks in the `examples` and `docs/notebooks` folders, see [Working with Jupyter](Working-with-Jupyter).
+
