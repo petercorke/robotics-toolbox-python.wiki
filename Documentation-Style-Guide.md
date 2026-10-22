@@ -10,9 +10,15 @@ the `rvc-ecosystem` repo's `AGENTS.md` (§5, Code Standards) for the canonical s
 
 - reST style: `:param name:`, `:returns:` — not NumPy-style section headers
   (`Parameters`/`Returns`/`Notes` underlined with dashes)
+- Section headings inside a docstring are rubrics: `.. rubric:: Examples` (always plural, even
+  for one example), `.. rubric:: Notes`, `.. rubric:: References`. Not an underlined title:
+  that is NumPy style, and it only works because Sphinx's `napoleon` extension reads it
 - Every docstring has a one-line summary, followed by a `:param:`/`:returns:` block,
   followed by extended description and notes
-- Where appropriate, a docstring ends with `:seealso:` cross-links as its last line
+- Where appropriate, a docstring ends with `.. seealso::` cross-links as its last line, the
+  directive and **not** `:seealso:`. `:seealso:` looks right in the source, but Sphinx does not
+  know it: it renders as one more labelled field after the parameters and returns ("Seealso:
+  g()"), not as the "See also" box
 - Docstring references to classes and methods use the `:meth:` and `:class:` roles,
   not plain text or Markdown-style backticks
 - `:type:` / `:rtype:` are used **only** when shape information adds value beyond the
@@ -47,18 +53,21 @@ separated by a blank line.
 Extended discussion, background, or a worked mathematical explanation can go
 here, after the parameter/return block.
 
-Example::
+.. rubric:: Examples
 
-    Prose describing what the example below shows.
+Prose describing what the example below shows.
 
 .. runblock:: pycon
->>> import roboticstoolbox as rtb
->>> panda = rtb.models.Panda().ets()
->>> solver = rtb.IK_QP()
->>> Tep = panda.fkine([0, -0.3, 0, -2.2, 0, 2, 0.7854])
->>> solver.solve(panda, Tep)
 
-.. seealso:: :meth:`related_method`, :class:`RelatedClass`
+    >>> import roboticstoolbox as rtb
+    >>> panda = rtb.models.Panda().ets()
+    >>> solver = rtb.IK_QP()
+    >>> Tep = panda.fkine([0, -0.3, 0, -2.2, 0, 2, 0.7854])
+    >>> solver.solve(panda, Tep)
+
+.. versionadded:: 1.5.0
+
+.. seealso:: :meth:`related_method` :class:`RelatedClass`
 """
 ```
 
@@ -96,16 +105,37 @@ docstring — see `IK_NR` above: the docstring is on `class IK_NR(IKSolver):`, a
 ### Code Examples
 
 Code examples that should actually execute (and show real, current output) use
-`.. runblock:: pycon`, with the example starting on the **next line, no blank line and
-no indent**:
+`.. runblock:: pycon`, with a blank line and then the example **indented**, like any other
+directive body:
 
 ```
 .. runblock:: pycon
->>> import roboticstoolbox as rtb
->>> panda = rtb.models.Panda().ets()
->>> solver = rtb.IK_QP()
->>> Tep = panda.fkine([0, -0.3, 0, -2.2, 0, 2, 0.7854])
->>> solver.solve(panda, Tep)
+
+    >>> import roboticstoolbox as rtb
+    >>> panda = rtb.models.Panda().ets()
+    >>> solver = rtb.IK_QP()
+    >>> Tep = panda.fkine([0, -0.3, 0, -2.2, 0, 2, 0.7854])
+    >>> solver.solve(panda, Tep)
+```
+
+Each `runblock` is a separate session: a second block needs its own imports, and does not see
+the variables of the first.
+
+An older layout, with the example on the next line, no blank line and no indent, also works but
+Sphinx reports "Explicit markup ends without a blank line" for each one, and it is the layout of
+the minority of the examples. Use the indented one.
+
+A figure is a `.. plot::` directive, with `:include-source:` to show the code that makes it
+(this is the "pure code plus a figure" form):
+
+```
+.. plot::
+    :include-source:
+
+    import roboticstoolbox as rtb
+
+    puma = rtb.models.DH.Puma560()
+    puma.plot(puma.qr, block=False)
 ```
 
 If the example would produce huge or non-deterministic output (hundreds of table rows,
@@ -115,6 +145,13 @@ Swift's browser-based visualizer), use a plain, static `.. code-block:: pycon` (
 Don't `runblock` something whose real captured output would be misleading or broken in
 the built HTML — see `docs/source/intro.rst`'s `catalog()` example and its Swift-plot
 example for both cases in practice.
+
+### Version notices
+
+A new feature has `.. versionadded:: X.Y.Z`, and a change in behaviour has
+`.. versionchanged:: X.Y.Z` with a sentence saying what changed, and a deprecation has
+`.. deprecated:: X.Y.Z`, where X.Y.Z is the release that the change **ships in**: the next release after
+the version in `pyproject.toml`. A notice that names a release that never exists stays wrong.
 
 ## 2. Restructured Text for Built Docs
 
