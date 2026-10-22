@@ -8,6 +8,22 @@ velocity the result will be negative.
 
 Friction parameters in a `Link` are referred to the motor.  The friction returned by `robot.friction(qd)` is referred to the output of the gearbox: motor viscous friction is scaled up by the square of the gear ratio `G`, and Coulomb friction by `G`.  A link's `G` is 1 unless it is set, so for a direct-drive joint the two are the same.
 
+# Inverse dynamics (RNE)
+
+There are three implementations of recursive Newton-Euler inverse dynamics:
+
+| Method | Written in | Robots | Symbolic | In the browser |
+|---|---|---|---|---|
+| [`DHRobot.rne`](https://petercorke.github.io/robotics-toolbox-python/arm_dh.html) | C | `DHRobot` | no | no |
+| [`DHRobot.rne_python`](https://petercorke.github.io/robotics-toolbox-python/arm_dh.html) | Python | `DHRobot` | yes | yes |
+| [`Robot.rne`](https://petercorke.github.io/robotics-toolbox-python/arm_erobot.html) | Python, ETS-based | any `Robot` (URDF, ETS), but not a standard-DH model | yes | yes |
+
+`DHRobot.rne` uses the C code, and falls back to `rne_python` when the C code is not available (in the browser) or the values are symbolic. `Robot.rne` is the one for robots that are not `DHRobot`s. The C version is by far the fastest.
+
+Everything else that needs inverse dynamics (`gravload`, `inertia`, `coriolis`, `accel`, `fdyn`) calls `rne`, so it has the same limits.  These are listed with the other dynamics methods in the [robot class documentation](https://petercorke.github.io/robotics-toolbox-python/arm.html).
+
+For how the three compare in speed, and a check that they agree, see [Benchmark RNE](Benchmark-RNE).
+
 # Payload
 
 `robot.payload(m, p)` adds a point mass `m` (kg) at position `p` in the end-effector frame, combining it with the end-effector link's own mass, centre of mass and inertia.  Each call replaces the previous payload, and `robot.payload(0)` removes it.
