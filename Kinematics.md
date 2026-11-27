@@ -56,11 +56,22 @@ for backward compatibility with the older named-tuple return.
 
 ## Numerical solutions
 
-These IK solvers minimise a scalar measure of error between the current and the desired
-end-effector pose. The measure is the squared-norm of a 6-vector comprising:
+These IK solvers minimise a scalar measure of error $E = \frac{1}{2} e^T \bf{W} e$ between the current and the desired
+end-effector pose. The measure is the squared-norm of a 6-vector $e$ comprising:
 
 * translational error (a 3-vector)
 * the orientation error as an Euler vector (angle/axis form encoded as a 3-vector)
+
+The algorithms differ in how they compute the step $\delta_q$:
+
+* **Newton-Raphson** (NR) steps with the inverse of the Jacobian $\delta q = \bf{J}^{-1} e$, which needs a square 6-joint arm. For any other number of joints, or if asked, it uses a damped SVD pseudo-inverse $\delta q = \bf{J}^{+} e$. 
+* **Gauss-Newton** (GN) solves the weighted least-squares normal equations $(\bf{J}^T \bf{W}\bf{J}) \delta_q = \bf{J}^T \bf{W}e$, which handles redundant arms, by QR or, optionally, by an SVD solve that tolerates singularities.
+* **Levenberg-Marquardt** (LM) is Gauss-Newton with a damping term $\bf{W}_n$ added to the normal matrix, $(\bf{J}^T \bf{W}\bf{J} + \bf{W}_n) \delta_q = \bf{J}^T \bf{W}e$, and the three variants differ only in how the damping term is computed:
+  * Chan uses $\bf{W}_n = \lambda E \bf{I}$, so the damping shrinks as the error does; 
+  * Wampler uses a constant $\bf{W}_n = \lambda \bf{I}$; 
+  * Sugihara uses $\bf{W}_n = (E + \lambda) \bf{I}$, so there is always a floor under it. 
+
+The weights $\bf{W}_e$, the tolerance, the limits and the start are common to all five, and the QP solver exists only in Python. 
 
 Each solver supports joint-limit avoidance and a secondary manipulability-maximisation
 objective via the `kq`/`km` gain parameters — see the solver classes' docstrings
